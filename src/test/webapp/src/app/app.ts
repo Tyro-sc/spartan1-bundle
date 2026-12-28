@@ -27,5 +27,7 @@ export class App {
     { label: 'Tabs', path: '/tabs' },
     { label: 'Dialog', path: '/dialog' },
     { label: 'Alert Dialog', path: '/alert-dialog' },
+    { label: 'Sheet', path: '/sheet' },
+    { label: 'Drawer', path: '/drawer' },
   ];
 }

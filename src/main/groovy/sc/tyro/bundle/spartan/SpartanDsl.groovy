@@ -24,6 +24,8 @@ import sc.tyro.bundle.spartan.component.form.Toggle
 import sc.tyro.bundle.spartan.component.form.ToggleGroup
 import sc.tyro.bundle.spartan.component.overlay.AlertDialog
 import sc.tyro.bundle.spartan.component.overlay.Dialog
+import sc.tyro.bundle.spartan.component.overlay.Drawer
+import sc.tyro.bundle.spartan.component.overlay.Sheet
 import sc.tyro.core.Tyro
 import sc.tyro.core.component.Component
 
@@ -70,5 +72,21 @@ class SpartanDsl {
 
     static AlertDialog alertDialog() {
         Tyro.$('[data-slot="alert-dialog-content"]') as AlertDialog
+    }
+
+    static Sheet sheet() {
+        Tyro.$('[data-slot="sheet-content"]') as Sheet
+    }
+
+    static void close(Sheet sheet) {
+        sheet.close()
+    }
+
+    static Drawer drawer() {
+        Tyro.$('[data-slot="drawer-content"]') as Drawer
+    }
+
+    static void close(Drawer drawer) {
+        drawer.close()
     }
 }

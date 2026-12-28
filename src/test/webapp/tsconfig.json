@@ -29,7 +29,9 @@
       "@spartan-ng/helm/collapsible": ["./src/libs/ui/collapsible/src/index.ts"],
       "@spartan-ng/helm/tabs": ["./src/libs/ui/tabs/src/index.ts"],
       "@spartan-ng/helm/dialog": ["./src/libs/ui/dialog/src/index.ts"],
-      "@spartan-ng/helm/alert-dialog": ["./src/libs/ui/alert-dialog/src/index.ts"]
+      "@spartan-ng/helm/alert-dialog": ["./src/libs/ui/alert-dialog/src/index.ts"],
+      "@spartan-ng/helm/sheet": ["./src/libs/ui/sheet/src/index.ts"],
+      "@spartan-ng/helm/drawer": ["./src/libs/ui/drawer/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

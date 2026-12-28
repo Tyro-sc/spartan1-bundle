@@ -1,0 +1,49 @@
+/*
+ * Copyright © ${year} Ovea (d.avenante@gmail.com)
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package sc.tyro.bundle.spartan.component.overlay
+
+import sc.tyro.core.By
+import sc.tyro.core.component.Component
+import sc.tyro.core.input.Key
+import sc.tyro.core.input.MouseModifiers
+import sc.tyro.core.support.property.TextSupport
+import sc.tyro.core.support.property.TitleSupport
+import sc.tyro.web.CssIdentifier
+
+/**
+ * Spartan UI Helm Sheet overlay content ({@code hlm-sheet-content}).
+ */
+@CssIdentifier('[data-slot="sheet-content"]')
+class Sheet extends Component implements TitleSupport, TextSupport {
+    @Override
+    String title() {
+        provider.eval(id(), "it.querySelector('[data-slot=\"sheet-title\"]')?.textContent?.replace(/\\s+/g, ' ')?.trim() || ''") ?: ''
+    }
+
+    @Override
+    String text() {
+        provider.eval(id(), "(it.querySelector('[data-slot=\"sheet-description\"]') || it)?.textContent?.replace(/\\s+/g, ' ')?.trim() || ''") ?: ''
+    }
+
+    void close() {
+        if (provider.check(id(), "Boolean(it.querySelector('[data-slot=\"sheet-close\"], [hlmSheetClose]'))")) {
+            Component closeBtn = provider.find(Component, By.expression('[id="' + id() + '"] :is([data-slot="sheet-close"], [hlmSheetClose])'))
+            provider.click(closeBtn, [MouseModifiers.LEFT, MouseModifiers.SINGLE], [])
+        } else {
+            provider.press(Key.ESCAPE)
+        }
+    }
+}
