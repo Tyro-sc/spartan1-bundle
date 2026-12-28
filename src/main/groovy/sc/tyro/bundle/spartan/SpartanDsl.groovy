@@ -15,6 +15,7 @@
  */
 package sc.tyro.bundle.spartan
 
+import sc.tyro.bundle.spartan.component.form.InputOtp
 import sc.tyro.bundle.spartan.component.form.RadioGroup
 import sc.tyro.bundle.spartan.component.form.Toggle
 import sc.tyro.bundle.spartan.component.form.ToggleGroup
@@ -36,5 +37,9 @@ class SpartanDsl {
 
     static ToggleGroup toggleGroup(String selector) {
         Tyro.$(selector) as ToggleGroup
+    }
+
+    static InputOtp inputOtp(String selector) {
+        Tyro.$(selector) as InputOtp
     }
 }

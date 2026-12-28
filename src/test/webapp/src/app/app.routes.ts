@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { CheckboxPage } from './pages/checkbox-page';
+import { InputOtpPage } from './pages/input-otp-page';
 import { NativePage } from './pages/native-page';
 import { RadioGroupPage } from './pages/radio-group-page';
 import { SelectPage } from './pages/select-page';
@@ -16,4 +17,5 @@ export const routes: Routes = [
   { path: 'select', component: SelectPage },
   { path: 'slider', component: SliderPage },
   { path: 'toggle', component: TogglePage },
+  { path: 'input-otp', component: InputOtpPage },
 ];

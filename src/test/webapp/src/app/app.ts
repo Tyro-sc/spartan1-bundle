@@ -21,5 +21,6 @@ export class App {
     { label: 'Select', path: '/select' },
     { label: 'Slider', path: '/slider' },
     { label: 'Toggle', path: '/toggle' },
+    { label: 'Input OTP', path: '/input-otp' },
   ];
 }
