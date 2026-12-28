@@ -22,5 +22,7 @@ export class App {
     { label: 'Slider', path: '/slider' },
     { label: 'Toggle', path: '/toggle' },
     { label: 'Input OTP', path: '/input-otp' },
+    { label: 'Accordion', path: '/accordion' },
+    { label: 'Collapsible', path: '/collapsible' },
   ];
 }

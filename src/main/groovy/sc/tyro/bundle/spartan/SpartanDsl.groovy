@@ -15,6 +15,8 @@
  */
 package sc.tyro.bundle.spartan
 
+import sc.tyro.bundle.spartan.component.disclosure.Accordion
+import sc.tyro.bundle.spartan.component.disclosure.Collapsible
 import sc.tyro.bundle.spartan.component.form.InputOtp
 import sc.tyro.bundle.spartan.component.form.RadioGroup
 import sc.tyro.bundle.spartan.component.form.Toggle
@@ -41,5 +43,13 @@ class SpartanDsl {
 
     static InputOtp inputOtp(String selector) {
         Tyro.$(selector) as InputOtp
+    }
+
+    static Accordion accordion(String selector) {
+        Tyro.$(selector) as Accordion
+    }
+
+    static Collapsible collapsible(String selector) {
+        Tyro.$(selector) as Collapsible
     }
 }
