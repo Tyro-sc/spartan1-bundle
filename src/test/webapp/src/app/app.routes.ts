@@ -5,6 +5,7 @@ import { RadioGroupPage } from './pages/radio-group-page';
 import { SelectPage } from './pages/select-page';
 import { SliderPage } from './pages/slider-page';
 import { SwitchPage } from './pages/switch-page';
+import { TogglePage } from './pages/toggle-page';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'native', pathMatch: 'full' },
@@ -14,4 +15,5 @@ export const routes: Routes = [
   { path: 'radio-group', component: RadioGroupPage },
   { path: 'select', component: SelectPage },
   { path: 'slider', component: SliderPage },
+  { path: 'toggle', component: TogglePage },
 ];

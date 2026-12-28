@@ -21,7 +21,9 @@
       "@spartan-ng/helm/switch": ["./src/libs/ui/switch/src/index.ts"],
       "@spartan-ng/helm/radio-group": ["./src/libs/ui/radio-group/src/index.ts"],
       "@spartan-ng/helm/select": ["./src/libs/ui/select/src/index.ts"],
-      "@spartan-ng/helm/slider": ["./src/libs/ui/slider/src/index.ts"]
+      "@spartan-ng/helm/slider": ["./src/libs/ui/slider/src/index.ts"],
+      "@spartan-ng/helm/toggle": ["./src/libs/ui/toggle/src/index.ts"],
+      "@spartan-ng/helm/toggle-group": ["./src/libs/ui/toggle-group/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

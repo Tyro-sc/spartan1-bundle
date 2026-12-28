@@ -20,5 +20,6 @@ export class App {
     { label: 'Radio Group', path: '/radio-group' },
     { label: 'Select', path: '/select' },
     { label: 'Slider', path: '/slider' },
+    { label: 'Toggle', path: '/toggle' },
   ];
 }

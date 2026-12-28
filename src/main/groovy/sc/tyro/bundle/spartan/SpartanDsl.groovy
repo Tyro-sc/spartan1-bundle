@@ -16,7 +16,10 @@
 package sc.tyro.bundle.spartan
 
 import sc.tyro.bundle.spartan.component.form.RadioGroup
+import sc.tyro.bundle.spartan.component.form.Toggle
+import sc.tyro.bundle.spartan.component.form.ToggleGroup
 import sc.tyro.core.Tyro
+import sc.tyro.core.component.Component
 
 /**
  * Static DSL facade for Spartan UI component factories, actions, and matchers.
@@ -25,5 +28,13 @@ import sc.tyro.core.Tyro
 class SpartanDsl {
     static RadioGroup radioGroup(String selector) {
         Tyro.$(selector) as RadioGroup
+    }
+
+    static Toggle toggle(String text, Component parent = null) {
+        Tyro.findByText(text, Toggle, parent)
+    }
+
+    static ToggleGroup toggleGroup(String selector) {
+        Tyro.$(selector) as ToggleGroup
     }
 }
