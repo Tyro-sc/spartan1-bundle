@@ -25,3 +25,8 @@ buildNumber.properties
 target/
 
 .asciidoctor
+
+# Angular showcase app
+src/test/webapp/node_modules/
+src/test/webapp/.angular/
+src/test/webapp/dist/
