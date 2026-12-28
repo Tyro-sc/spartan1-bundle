@@ -32,5 +32,9 @@ export class App {
     { label: 'Popover', path: '/popover' },
     { label: 'Hover Card', path: '/hover-card' },
     { label: 'Tooltip', path: '/tooltip' },
+    { label: 'Dropdown Menu', path: '/dropdown-menu' },
+    { label: 'Context Menu', path: '/context-menu' },
+    { label: 'Menubar', path: '/menubar' },
+    { label: 'Navigation Menu', path: '/navigation-menu' },
   ];
 }

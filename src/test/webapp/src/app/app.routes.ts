@@ -3,11 +3,15 @@ import { AccordionPage } from './pages/accordion-page';
 import { AlertDialogPage } from './pages/alert-dialog-page';
 import { CheckboxPage } from './pages/checkbox-page';
 import { CollapsiblePage } from './pages/collapsible-page';
+import { ContextMenuPage } from './pages/context-menu-page';
 import { DialogPage } from './pages/dialog-page';
 import { DrawerPage } from './pages/drawer-page';
+import { DropdownMenuPage } from './pages/dropdown-menu-page';
 import { HoverCardPage } from './pages/hover-card-page';
 import { InputOtpPage } from './pages/input-otp-page';
+import { MenubarPage } from './pages/menubar-page';
 import { NativePage } from './pages/native-page';
+import { NavigationMenuPage } from './pages/navigation-menu-page';
 import { PopoverPage } from './pages/popover-page';
 import { RadioGroupPage } from './pages/radio-group-page';
 import { SelectPage } from './pages/select-page';
@@ -38,4 +42,8 @@ export const routes: Routes = [
   { path: 'popover', component: PopoverPage },
   { path: 'hover-card', component: HoverCardPage },
   { path: 'tooltip', component: TooltipPage },
+  { path: 'dropdown-menu', component: DropdownMenuPage },
+  { path: 'context-menu', component: ContextMenuPage },
+  { path: 'menubar', component: MenubarPage },
+  { path: 'navigation-menu', component: NavigationMenuPage },
 ];

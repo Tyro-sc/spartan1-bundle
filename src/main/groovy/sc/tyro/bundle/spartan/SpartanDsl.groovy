@@ -22,9 +22,13 @@ import sc.tyro.bundle.spartan.component.form.InputOtp
 import sc.tyro.bundle.spartan.component.form.RadioGroup
 import sc.tyro.bundle.spartan.component.form.Toggle
 import sc.tyro.bundle.spartan.component.form.ToggleGroup
+import sc.tyro.bundle.spartan.component.navigation.Menubar
+import sc.tyro.bundle.spartan.component.navigation.NavigationMenu
 import sc.tyro.bundle.spartan.component.overlay.AlertDialog
+import sc.tyro.bundle.spartan.component.overlay.ContextMenu
 import sc.tyro.bundle.spartan.component.overlay.Dialog
 import sc.tyro.bundle.spartan.component.overlay.Drawer
+import sc.tyro.bundle.spartan.component.overlay.DropdownMenu
 import sc.tyro.bundle.spartan.component.overlay.HoverCard
 import sc.tyro.bundle.spartan.component.overlay.Popover
 import sc.tyro.bundle.spartan.component.overlay.Sheet
@@ -103,5 +107,21 @@ class SpartanDsl {
 
     static Tooltip tooltip() {
         Tyro.$('[data-slot="tooltip-content"], [role="tooltip"]') as Tooltip
+    }
+
+    static DropdownMenu dropdownMenu() {
+        Tyro.$('[data-slot="dropdown-menu"]') as DropdownMenu
+    }
+
+    static ContextMenu contextMenu() {
+        Tyro.$('[data-slot="dropdown-menu"]') as ContextMenu
+    }
+
+    static Menubar menubar(String selector) {
+        Tyro.$(selector) as Menubar
+    }
+
+    static NavigationMenu navigationMenu(String selector) {
+        Tyro.$(selector) as NavigationMenu
     }
 }
