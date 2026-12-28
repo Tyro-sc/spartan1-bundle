@@ -41,9 +41,15 @@ class SpartanDom {
             };
             const directLabel = findLabelFor(it);
             if (directLabel) return directLabel.textContent.trim();
-            const host = it.closest('brn-checkbox, brn-switch, brn-radio, brn-select, hlm-checkbox, hlm-switch, hlm-radio, hlm-select, hlm-slider');
-            const hostLabel = findLabelFor(host);
-            if (hostLabel) return hostLabel.textContent.trim();
+            let ancestor = it.parentElement;
+            while (ancestor && ancestor !== document.body) {
+                const tag = ancestor.tagName.toLowerCase();
+                if (tag.startsWith('brn-') || tag.startsWith('hlm-')) {
+                    const ancestorLabel = findLabelFor(ancestor);
+                    if (ancestorLabel) return ancestorLabel.textContent.trim();
+                }
+                ancestor = ancestor.parentElement;
+            }
             const wrapping = it.closest('label');
             if (wrapping) {
                 const clone = wrapping.cloneNode(true);

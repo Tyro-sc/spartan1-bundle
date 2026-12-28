@@ -16,5 +16,6 @@ export class App {
   protected readonly navItems: NavItem[] = [
     { label: 'Native HTML5', path: '/native' },
     { label: 'Checkbox', path: '/checkbox' },
+    { label: 'Switch', path: '/switch' },
   ];
 }

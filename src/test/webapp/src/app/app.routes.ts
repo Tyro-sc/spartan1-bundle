@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
 import { CheckboxPage } from './pages/checkbox-page';
 import { NativePage } from './pages/native-page';
+import { SwitchPage } from './pages/switch-page';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'native', pathMatch: 'full' },
   { path: 'native', component: NativePage },
   { path: 'checkbox', component: CheckboxPage },
+  { path: 'switch', component: SwitchPage },
 ];
