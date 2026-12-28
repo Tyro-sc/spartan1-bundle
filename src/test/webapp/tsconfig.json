@@ -16,7 +16,8 @@
       "@spartan-ng/helm/utils": ["./src/libs/ui/utils/src/index.ts"],
       "@spartan-ng/helm/input": ["./src/libs/ui/input/src/index.ts"],
       "@spartan-ng/helm/label": ["./src/libs/ui/label/src/index.ts"],
-      "@spartan-ng/helm/table": ["./src/libs/ui/table/src/index.ts"]
+      "@spartan-ng/helm/table": ["./src/libs/ui/table/src/index.ts"],
+      "@spartan-ng/helm/checkbox": ["./src/libs/ui/checkbox/src/index.ts"]
     }
   },
   "angularCompilerOptions": {
