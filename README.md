@@ -1,2 +1,3 @@
-# spartan1-bundle
+# Spartan UI Bundle
+
 Spartan UI Tyro bundle
