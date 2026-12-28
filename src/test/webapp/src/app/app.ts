@@ -17,5 +17,6 @@ export class App {
     { label: 'Native HTML5', path: '/native' },
     { label: 'Checkbox', path: '/checkbox' },
     { label: 'Switch', path: '/switch' },
+    { label: 'Radio Group', path: '/radio-group' },
   ];
 }

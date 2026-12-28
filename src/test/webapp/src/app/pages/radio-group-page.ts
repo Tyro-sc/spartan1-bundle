@@ -1,0 +1,42 @@
+import { Component, signal } from '@angular/core';
+import { HlmLabelImports } from '@spartan-ng/helm/label';
+import { HlmRadioGroupImports } from '@spartan-ng/helm/radio-group';
+
+@Component({
+  selector: 'app-radio-group-page',
+  imports: [HlmRadioGroupImports, HlmLabelImports],
+  template: `
+    <div class="space-y-6">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">Radio Group</h1>
+        <p class="text-sm text-muted-foreground">Spartan Helm radio group samples.</p>
+      </div>
+
+      <hlm-radio-group id="plan-group" [value]="plan()" (valueChange)="plan.set($event)">
+        <label class="flex items-center gap-3" hlmLabel>
+          <hlm-radio value="free">
+            <hlm-radio-indicator indicator />
+          </hlm-radio>
+          Free
+        </label>
+        <label class="flex items-center gap-3" hlmLabel>
+          <hlm-radio value="pro">
+            <hlm-radio-indicator indicator />
+          </hlm-radio>
+          Pro
+        </label>
+        <label class="flex items-center gap-3" hlmLabel>
+          <hlm-radio value="enterprise" [disabled]="true">
+            <hlm-radio-indicator indicator />
+          </hlm-radio>
+          Enterprise
+        </label>
+      </hlm-radio-group>
+
+      <p id="selected-plan" class="text-sm text-muted-foreground">Selected: {{ plan() }}</p>
+    </div>
+  `,
+})
+export class RadioGroupPage {
+  protected readonly plan = signal<string>('pro');
+}

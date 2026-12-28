@@ -16,6 +16,7 @@
 package sc.tyro.bundle.spartan
 
 import org.openqa.selenium.WebDriver
+import sc.tyro.bundle.spartan.internal.SpartanSeleniumProvider
 import sc.tyro.core.TyroConfig
 import sc.tyro.web.WebBundle
 
@@ -30,6 +31,7 @@ class SpartanBundle {
     static TyroConfig init(WebDriver webDriver,
                            @DelegatesTo(value = TyroConfig, strategy = Closure.DELEGATE_FIRST) Closure customizer) {
         WebBundle.init(webDriver) {
+            provider = new SpartanSeleniumProvider(webDriver)
             addPackages 'sc.tyro.bundle.spartan'
             if (customizer != null) {
                 apply(customizer)

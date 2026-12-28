@@ -15,9 +15,15 @@
  */
 package sc.tyro.bundle.spartan
 
+import sc.tyro.bundle.spartan.component.form.RadioGroup
+import sc.tyro.core.Tyro
+
 /**
  * Static DSL facade for Spartan UI component factories, actions, and matchers.
  * Intended for static import alongside {@code sc.tyro.core.Tyro.*}.
  */
 class SpartanDsl {
+    static RadioGroup radioGroup(String selector) {
+        Tyro.$(selector) as RadioGroup
+    }
 }
