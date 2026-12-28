@@ -59,5 +59,7 @@ class ToggleTest {
         formatting.should { have selectedItems('Bold') }
         on formatting select 'Italic'
         formatting.should { have selectedItems('Bold', 'Italic') }
+        on formatting unselect 'Bold'
+        formatting.should { have selectedItems('Italic') }
     }
 }

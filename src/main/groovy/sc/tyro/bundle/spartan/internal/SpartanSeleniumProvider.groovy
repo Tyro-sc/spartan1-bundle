@@ -26,7 +26,7 @@ import sc.tyro.web.SeleniumProvider
  */
 class SpartanSeleniumProvider extends SeleniumProvider {
     private static final String SPARTAN_WRAPPED_HOSTS =
-            'hlm-checkbox, hlm-switch, hlm-radio, hlm-select, hlm-slider, hlm-input-otp'
+            'hlm-checkbox, hlm-switch, hlm-radio, hlm-select, hlm-select-multiple, hlm-slider, hlm-input-otp'
 
     SpartanSeleniumProvider(WebDriver webDriver) {
         super(webDriver)

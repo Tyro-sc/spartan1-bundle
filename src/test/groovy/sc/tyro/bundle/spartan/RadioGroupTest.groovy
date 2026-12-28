@@ -50,7 +50,11 @@ class RadioGroupTest {
         free.should { be checked }
         group.should { have value('free') }
 
-        radio('Enterprise').should { be disabled }
+        Radio enterprise = radio('Enterprise')
+        enterprise.should {
+            be disabled
+            have errorMessage('Contact sales')
+        }
         assert findAll(Radio).size() == 3
     }
 }

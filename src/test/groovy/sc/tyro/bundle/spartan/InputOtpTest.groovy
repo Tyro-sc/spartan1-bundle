@@ -51,10 +51,13 @@ class InputOtpTest {
         clear otp
         otp.should { be empty }
 
-        inputOtp('#otp-disabled').should {
+        InputOtp disabledOtp = inputOtp('#otp-disabled')
+        disabledOtp.should {
             be disabled
             have length(4)
             have value('1234')
         }
+        disabledOtp.value('9999')
+        disabledOtp.should { have value('1234') }
     }
 }

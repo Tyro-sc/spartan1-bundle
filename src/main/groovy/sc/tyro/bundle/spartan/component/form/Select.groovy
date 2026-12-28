@@ -22,14 +22,15 @@ import sc.tyro.core.component.Dropdown
 import sc.tyro.core.component.Group
 import sc.tyro.core.component.Item
 import sc.tyro.core.input.MouseModifiers
+import sc.tyro.core.support.UnSelectable
 import sc.tyro.web.CssIdentifier
 
 /**
- * Spartan UI Helm Select ({@code hlm-select}).
+ * Spartan UI Helm Select ({@code hlm-select} and {@code hlm-select-multiple}).
  * Anchors on the visible trigger button and resolves options/groups inside the linked Angular CDK overlay.
  */
-@CssIdentifier('hlm-select button[data-slot="select-trigger"]')
-class Select extends Dropdown {
+@CssIdentifier('[data-slot="select"] button[data-slot="select-trigger"]')
+class Select extends Dropdown implements UnSelectable {
     @Override
     String label() {
         SpartanDom.resolveLabel(provider, id())
@@ -92,6 +93,9 @@ class Select extends Dropdown {
     }
 
     private String openOverlayListId() {
+        if (!enabled()) {
+            return ''
+        }
         String listId = provider.eval(id(), "it.getAttribute('aria-expanded') === 'true' ? (it.getAttribute('aria-controls') || '') : ''")
         if (listId) {
             return listId

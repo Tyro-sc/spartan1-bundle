@@ -27,8 +27,8 @@ import static sc.tyro.core.Tyro.*
 @ExtendWith(SpartanTestExtension)
 class ShowcaseSmokeTest {
     @Test
-    void 'sidebar navigation and deep link render native HTML5 Spartan wrappers'() {
-        visit "${SpartanTestExtension.BASE_URL}native"
+    void 'root redirect, sidebar navigation, and deep link render showcase pages'() {
+        visit SpartanTestExtension.BASE_URL
 
         button('Save').should {
             be visible
@@ -44,5 +44,11 @@ class ShowcaseSmokeTest {
 
         DataGrid grid = $('#native-table') as Table
         grid.should { have 2.rows }
+
+        clickOn link('Checkbox')
+        heading('Checkbox').should { be visible }
+
+        clickOn link('Switch')
+        heading('Switch').should { be visible }
     }
 }

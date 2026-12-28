@@ -25,12 +25,13 @@ import { HlmRadioGroupImports } from '@spartan-ng/helm/radio-group';
           </hlm-radio>
           Pro
         </label>
-        <label class="flex items-center gap-3" hlmLabel>
-          <hlm-radio value="enterprise" [disabled]="true">
+        <div class="flex items-center gap-3">
+          <hlm-radio inputId="enterprise-radio" value="enterprise" [disabled]="true" aria-describedby="enterprise-hint">
             <hlm-radio-indicator indicator />
           </hlm-radio>
-          Enterprise
-        </label>
+          <label hlmLabel for="enterprise-radio">Enterprise</label>
+          <span id="enterprise-hint" class="text-xs text-muted-foreground">Contact sales</span>
+        </div>
       </hlm-radio-group>
 
       <p id="selected-plan" class="text-sm text-muted-foreground">Selected: {{ plan() }}</p>

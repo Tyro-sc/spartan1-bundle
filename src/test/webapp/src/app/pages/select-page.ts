@@ -58,10 +58,25 @@ import { HlmSelectImports } from '@spartan-ng/helm/select';
           </hlm-select-content>
         </hlm-select>
       </div>
+
+      <div class="space-y-2">
+        <label hlmLabel for="tags-select">Tags</label>
+        <hlm-select-multiple [(value)]="tags">
+          <hlm-select-trigger buttonId="tags-select" class="w-56">
+            <hlm-select-value placeholder="Select tags" />
+          </hlm-select-trigger>
+          <hlm-select-content *hlmSelectPortal>
+            <hlm-select-item value="Groovy">Groovy</hlm-select-item>
+            <hlm-select-item value="Angular">Angular</hlm-select-item>
+            <hlm-select-item value="Spartan">Spartan</hlm-select-item>
+          </hlm-select-content>
+        </hlm-select-multiple>
+      </div>
     </div>
   `,
 })
 export class SelectPage {
   protected readonly fruit = signal<string | undefined>(undefined);
   protected readonly timezone = signal<string | undefined>(undefined);
+  protected readonly tags = signal<string[]>([]);
 }

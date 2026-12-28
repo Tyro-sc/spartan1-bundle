@@ -24,14 +24,17 @@ class SpartanDom {
     static String resolveLabel(Provider provider, String id) {
         provider.eval(id, """(() => {
             if (!it) return '';
-            const ariaLabel = it.getAttribute('aria-label');
-            if (ariaLabel && ariaLabel.trim()) return ariaLabel.trim();
-            const labelledBy = it.getAttribute('aria-labelledby');
-            if (labelledBy) {
-                const text = labelledBy.trim().split(/\\s+/)
-                    .map(ref => document.getElementById(ref)?.textContent?.trim() || '')
-                    .filter(Boolean).join(' ').trim();
-                if (text) return text;
+            const candidates = [it, ...it.querySelectorAll('brn-radio, brn-checkbox, brn-switch, input[type="radio"]')];
+            for (const el of candidates) {
+                const ariaLabel = el.getAttribute('aria-label');
+                if (ariaLabel && ariaLabel.trim()) return ariaLabel.trim();
+                const labelledBy = el.getAttribute('aria-labelledby');
+                if (labelledBy) {
+                    const text = labelledBy.trim().split(/\\s+/)
+                        .map(ref => document.getElementById(ref)?.textContent?.trim() || '')
+                        .filter(Boolean).join(' ').trim();
+                    if (text) return text;
+                }
             }
             const findLabelFor = (el) => {
                 if (!el) return null;
@@ -39,8 +42,10 @@ class SpartanDom {
                 if (!elId) return null;
                 return document.querySelector('label[for="' + CSS.escape(elId) + '"]');
             };
-            const directLabel = findLabelFor(it);
-            if (directLabel) return directLabel.textContent.trim();
+            for (const el of candidates) {
+                const directLabel = findLabelFor(el);
+                if (directLabel) return directLabel.textContent.trim();
+            }
             let ancestor = it.parentElement;
             while (ancestor && ancestor !== document.body) {
                 const tag = ancestor.tagName.toLowerCase();
@@ -53,8 +58,8 @@ class SpartanDom {
             const wrapping = it.closest('label');
             if (wrapping) {
                 const clone = wrapping.cloneNode(true);
-                clone.querySelectorAll('button, input, select, textarea, hlm-checkbox, hlm-switch, hlm-radio, hlm-select, hlm-slider').forEach(n => n.remove());
-                return clone.textContent.trim();
+                clone.querySelectorAll('button, input, select, textarea, hlm-checkbox, hlm-switch, hlm-radio, hlm-select, hlm-select-multiple, hlm-slider').forEach(n => n.remove());
+                return clone.textContent.replace(/\\s+/g, ' ').trim();
             }
             return '';
         })()""") ?: ''
@@ -63,8 +68,15 @@ class SpartanDom {
     static String resolveDescribedBy(Provider provider, String id) {
         provider.eval(id, """(() => {
             if (!it) return '';
-            const describedBy = it.getAttribute('aria-describedby')
-                || it.closest('brn-checkbox, brn-switch, brn-radio, brn-select, hlm-checkbox, hlm-switch, hlm-radio, hlm-select')?.getAttribute('aria-describedby');
+            const candidates = [it, ...it.querySelectorAll('brn-radio, brn-checkbox, brn-switch, input[type="radio"]')];
+            let describedBy = '';
+            for (const el of candidates) {
+                const attr = el.getAttribute('aria-describedby');
+                if (attr && attr.trim()) { describedBy = attr; break; }
+            }
+            if (!describedBy) {
+                describedBy = it.closest('brn-checkbox, brn-switch, brn-radio, brn-select, hlm-checkbox, hlm-switch, hlm-radio, hlm-select, hlm-select-multiple')?.getAttribute('aria-describedby') || '';
+            }
             if (!describedBy) return '';
             return describedBy.trim().split(/\\s+/)
                 .map(ref => document.getElementById(ref)?.textContent?.trim() || '')
@@ -77,7 +89,7 @@ class SpartanDom {
             if (!it) return false;
             if (it.matches(':disabled') || it.hasAttribute('disabled') || it.getAttribute('aria-disabled') === 'true') return true;
             if (it.getAttribute('data-disabled') === '' || it.getAttribute('data-disabled') === 'true') return true;
-            const host = it.closest('hlm-checkbox, hlm-switch, hlm-radio, hlm-select, hlm-slider, hlm-toggle-group, hlm-input-otp');
+            const host = it.closest('hlm-checkbox, hlm-switch, hlm-radio, hlm-select, hlm-select-multiple, hlm-slider, hlm-toggle-group, hlm-input-otp');
             if (host && (host.getAttribute('data-disabled') === '' || host.getAttribute('data-disabled') === 'true' || host.getAttribute('aria-disabled') === 'true')) return true;
             return false;
         })()""")
@@ -86,9 +98,17 @@ class SpartanDom {
     static boolean isValid(Provider provider, String id) {
         !provider.check(id, """(() => {
             if (!it) return false;
-            if (it.getAttribute('aria-invalid') === 'true' || it.getAttribute('data-invalid') === 'true') return true;
-            const host = it.closest('brn-checkbox, brn-switch, brn-radio, brn-select, hlm-checkbox, hlm-switch, hlm-radio, hlm-select');
-            return Boolean(host && (host.getAttribute('aria-invalid') === 'true' || host.getAttribute('data-invalid') === 'true' || host.getAttribute('data-matches-spartan-invalid') === 'true'));
+            const isElInvalid = (el) => Boolean(el && (
+                el.getAttribute('aria-invalid') === 'true'
+                || el.getAttribute('data-invalid') === 'true'
+                || el.getAttribute('data-matches-spartan-invalid') === 'true'
+            ));
+            if (isElInvalid(it)) return true;
+            for (const child of it.querySelectorAll('brn-radio, brn-checkbox, brn-switch, input[type="radio"]')) {
+                if (isElInvalid(child)) return true;
+            }
+            const host = it.closest('brn-checkbox, brn-switch, brn-radio, brn-select, hlm-checkbox, hlm-switch, hlm-radio, hlm-select, hlm-select-multiple');
+            return isElInvalid(host);
         })()""")
     }
 }

@@ -27,18 +27,18 @@ class Slider extends RangeField {
     @Override
     Number value() {
         String raw = provider.eval(id(), "it.querySelector('[role=\"slider\"]')?.getAttribute('aria-valuenow')")
-        raw != null ? (raw as BigDecimal) : null
+        raw?.trim() ? (raw.trim() as BigDecimal) : null
     }
 
     @Override
     void value(Object target) {
-        if (!enabled()) {
+        if (target == null || !enabled()) {
             return
         }
         BigDecimal desired = target as BigDecimal
         provider.eval(id(), "it.querySelector('[role=\"slider\"]')?.focus()")
+        BigDecimal current = value() as BigDecimal
         for (int i = 0; i < 500; i++) {
-            BigDecimal current = value() as BigDecimal
             if (current == null || current == desired) {
                 break
             }
@@ -51,25 +51,26 @@ class Slider extends RangeField {
             if ((current < desired && next > desired) || (current > desired && next < desired)) {
                 break
             }
+            current = next
         }
     }
 
     @Override
     Number minimum() {
         String raw = provider.eval(id(), "it.querySelector('[role=\"slider\"]')?.getAttribute('aria-valuemin')")
-        raw != null ? (raw as BigDecimal) : null
+        raw?.trim() ? (raw.trim() as BigDecimal) : null
     }
 
     @Override
     Number maximum() {
         String raw = provider.eval(id(), "it.querySelector('[role=\"slider\"]')?.getAttribute('aria-valuemax')")
-        raw != null ? (raw as BigDecimal) : null
+        raw?.trim() ? (raw.trim() as BigDecimal) : null
     }
 
     @Override
     Number step() {
         String raw = provider.eval(id(), "it.getAttribute('step') || it.getAttribute('data-step')")
-        raw ? (raw as BigDecimal) : 0
+        raw?.trim() ? (raw.trim() as BigDecimal) : 0
     }
 
     @Override
@@ -124,12 +125,12 @@ class Slider extends RangeField {
 
     @Override
     boolean readOnly() {
-        provider.check(id(), "it.getAttribute('aria-readonly') === 'true'")
+        provider.check(id(), "it.getAttribute('aria-readonly') === 'true' || it.querySelector('[role=\"slider\"]')?.getAttribute('aria-readonly') === 'true'")
     }
 
     @Override
     boolean required() {
-        provider.check(id(), "it.getAttribute('aria-required') === 'true'")
+        provider.check(id(), "it.getAttribute('aria-required') === 'true' || it.querySelector('[role=\"slider\"]')?.getAttribute('aria-required') === 'true'")
     }
 
     @Override

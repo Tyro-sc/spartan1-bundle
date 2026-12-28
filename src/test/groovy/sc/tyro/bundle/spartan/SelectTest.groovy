@@ -52,6 +52,16 @@ class SelectTest {
         Dropdown tz = dropdown('Timezone')
         tz.should { have groups('North America', 'Europe') }
 
-        dropdown('Locked Select').should { be disabled }
+        Dropdown locked = dropdown('Locked Select')
+        locked.should { be disabled }
+        long start = System.currentTimeMillis()
+        assert locked.items().empty
+        assert (System.currentTimeMillis() - start) < 1000L
+
+        Dropdown tags = dropdown('Tags')
+        tags.should { be visible; be enabled }
+        on tags select 'Groovy'
+        on tags select 'Spartan'
+        tags.should { have selectedItems('Groovy', 'Spartan') }
     }
 }

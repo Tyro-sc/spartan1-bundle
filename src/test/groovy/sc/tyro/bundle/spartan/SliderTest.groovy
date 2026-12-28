@@ -46,6 +46,12 @@ class SliderTest {
         volume.should { have value(75) }
         ($('#volume-value') as P).should { have text('Value: 75') }
 
-        findByLabel('Locked Level', RangeField, null).should { be disabled }
+        volume.value(null)
+        volume.should { have value(75) }
+
+        RangeField locked = findByLabel('Locked Level', RangeField, null)
+        locked.should { be disabled; have value(30) }
+        locked.value(90)
+        locked.should { have value(30) }
     }
 }
