@@ -53,5 +53,11 @@ class SliderTest {
         locked.should { be disabled; have value(30) }
         locked.value(90)
         locked.should { have value(30) }
+
+        RangeField large = findByLabel('Large Range', RangeField, null)
+        fill large with 750
+        large.should { have value(750) }
+        clear large
+        large.should { have value(0) }
     }
 }

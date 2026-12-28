@@ -14,17 +14,17 @@ import { HlmSwitchImports } from '@spartan-ng/helm/switch';
 
       <div class="space-y-4">
         <div class="flex items-center gap-3">
-          <hlm-switch id="airplane-mode" [(checked)]="airplaneMode" />
+          <hlm-switch inputId="airplane-mode" [(checked)]="airplaneMode" />
           <label hlmLabel for="airplane-mode">Airplane Mode</label>
         </div>
 
         <div class="flex items-center gap-3">
-          <hlm-switch id="notifications-switch" [checked]="true" />
+          <hlm-switch inputId="notifications-switch" [checked]="true" />
           <label hlmLabel for="notifications-switch">Notifications</label>
         </div>
 
         <div class="flex items-center gap-3">
-          <hlm-switch id="locked-switch" [disabled]="true" />
+          <hlm-switch inputId="locked-switch" [disabled]="true" />
           <label hlmLabel for="locked-switch">Locked Setting</label>
         </div>
       </div>

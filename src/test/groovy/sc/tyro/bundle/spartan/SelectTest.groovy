@@ -18,6 +18,7 @@ package sc.tyro.bundle.spartan
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
+import sc.tyro.core.component.Button
 import sc.tyro.core.component.Dropdown
 
 import static sc.tyro.core.Tyro.*
@@ -31,6 +32,8 @@ class SelectTest {
 
     @Test
     void 'select option through CDK overlay, including special chars, disabled option, and groups'() {
+        assert findAll(Button).size() >= 4
+
         Dropdown fruit = dropdown('Fruit')
         fruit.should {
             be visible

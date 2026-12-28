@@ -36,9 +36,22 @@ import { HlmSliderImports } from '@spartan-ng/helm/slider';
           [disabled]="true"
         />
       </div>
+
+      <div class="space-y-3">
+        <label hlmLabel for="large-slider">Large Range</label>
+        <hlm-slider
+          id="large-slider"
+          aria-label="Large Range"
+          [min]="0"
+          [max]="1000"
+          [step]="1"
+          [(value)]="largeRange"
+        />
+      </div>
     </div>
   `,
 })
 export class SliderPage {
   protected readonly volume = signal<number[]>([50]);
+  protected readonly largeRange = signal<number[]>([0]);
 }

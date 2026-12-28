@@ -25,9 +25,6 @@ import sc.tyro.web.SeleniumProvider
  * from causing duplicate matches when querying core semantic types.
  */
 class SpartanSeleniumProvider extends SeleniumProvider {
-    private static final String SPARTAN_WRAPPED_HOSTS =
-            'hlm-checkbox, hlm-switch, hlm-radio, hlm-select, hlm-select-multiple, hlm-slider, hlm-input-otp'
-
     SpartanSeleniumProvider(WebDriver webDriver) {
         super(webDriver)
     }
@@ -43,11 +40,15 @@ class SpartanSeleniumProvider extends SeleniumProvider {
     }
 
     private <T extends Component> List<T> filterWrappedHtml5(List<T> components) {
+        List<T> spartanMatches = components.findAll { it.class.name.startsWith('sc.tyro.bundle.spartan.') }
+        if (spartanMatches.empty) {
+            return components
+        }
         components.findAll { T c ->
             if (!c.class.name.startsWith('sc.tyro.bundle.html5.')) {
                 return true
             }
-            !check(c.id(), "Boolean(it && it.closest('${SPARTAN_WRAPPED_HOSTS}'))")
+            !spartanMatches.any { T spartan -> spartan.id() == c.id() || contains(spartan, c) }
         }
     }
 }

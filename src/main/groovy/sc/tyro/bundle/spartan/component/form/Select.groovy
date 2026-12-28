@@ -80,7 +80,7 @@ class Select extends Dropdown implements UnSelectable {
         if (!listId) {
             return Collections.emptyList()
         }
-        provider.findAll(SelectGroup, By.expression('[id="' + listId + '"] hlm-select-group')) as List<Group>
+        provider.findAll(SelectGroup, By.expression('[id="' + listId + '"] [data-slot="select-group"]')) as List<Group>
     }
 
     @Override

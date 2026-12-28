@@ -55,6 +55,7 @@ class RadioGroupTest {
             be disabled
             have errorMessage('Contact sales')
         }
-        assert findAll(Radio).size() == 3
+        radio('Group Disabled').should { be disabled }
+        assert findAll(Radio).size() == 4
     }
 }

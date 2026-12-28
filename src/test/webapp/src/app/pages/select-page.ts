@@ -39,10 +39,10 @@ import { HlmSelectImports } from '@spartan-ng/helm/select';
               <hlm-select-item value="EST">Eastern (EST)</hlm-select-item>
               <hlm-select-item value="PST">Pacific (PST)</hlm-select-item>
             </hlm-select-group>
-            <hlm-select-group>
+            <div hlmSelectGroup>
               <hlm-select-label>Europe</hlm-select-label>
               <hlm-select-item value="CET">Central European (CET)</hlm-select-item>
-            </hlm-select-group>
+            </div>
           </hlm-select-content>
         </hlm-select>
       </div>

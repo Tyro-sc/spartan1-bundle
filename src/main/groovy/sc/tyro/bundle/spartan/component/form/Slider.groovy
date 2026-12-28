@@ -16,6 +16,7 @@
 package sc.tyro.bundle.spartan.component.form
 
 import sc.tyro.bundle.spartan.internal.SpartanDom
+import sc.tyro.core.ComponentException
 import sc.tyro.core.component.field.RangeField
 import sc.tyro.web.CssIdentifier
 
@@ -36,23 +37,66 @@ class Slider extends RangeField {
             return
         }
         BigDecimal desired = target as BigDecimal
+        BigDecimal min = minimum() as BigDecimal
+        BigDecimal max = maximum() as BigDecimal
         provider.eval(id(), "it.querySelector('[role=\"slider\"]')?.focus()")
-        BigDecimal current = value() as BigDecimal
-        for (int i = 0; i < 500; i++) {
-            if (current == null || current == desired) {
-                break
-            }
-            String key = current < desired ? 'ArrowRight' : 'ArrowLeft'
-            provider.eval(id(), "it.querySelector('[role=\"slider\"]')?.dispatchEvent(new KeyboardEvent('keydown', { key: '${key}', bubbles: true, cancelable: true }))")
-            BigDecimal next = value() as BigDecimal
-            if (next == null || next == current) {
-                break
-            }
-            if ((current < desired && next > desired) || (current > desired && next < desired)) {
-                break
-            }
-            current = next
+
+        if (min != null && desired <= min) {
+            dispatchKey('Home')
+            return
         }
+        if (max != null && desired >= max) {
+            dispatchKey('End')
+            return
+        }
+
+        BigDecimal current = value() as BigDecimal
+        if (current == null || current == desired) {
+            return
+        }
+
+        // Probe one single step to discover the actual step increment
+        String probeKey = current < desired ? 'ArrowRight' : 'ArrowLeft'
+        dispatchKey(probeKey)
+        BigDecimal next = value() as BigDecimal
+        if (next == null || next == current) {
+            throw new ComponentException("Unable to change Slider value from ${current} to ${desired}")
+        }
+        BigDecimal stepSize = (next - current).abs()
+        BigDecimal pageStep = stepSize * 10
+        current = next
+
+        int maxIterations = (int) Math.ceil(((desired - current).abs() / stepSize).doubleValue()) + 20
+        for (int i = 0; i < maxIterations; i++) {
+            if (current == desired) {
+                return
+            }
+            BigDecimal remaining = (desired - current).abs()
+            boolean movingUp = current < desired
+            String key
+            if (remaining >= pageStep) {
+                key = movingUp ? 'PageUp' : 'PageDown'
+            } else {
+                key = movingUp ? 'ArrowRight' : 'ArrowLeft'
+            }
+            dispatchKey(key)
+            BigDecimal updated = value() as BigDecimal
+            if (updated == null || updated == current) {
+                break
+            }
+            if ((movingUp && updated > desired) || (!movingUp && updated < desired)) {
+                return
+            }
+            current = updated
+        }
+
+        if (current != desired) {
+            throw new ComponentException("Slider did not reach target value ${desired}; stopped at ${current}")
+        }
+    }
+
+    private void dispatchKey(String key) {
+        provider.eval(id(), "it.querySelector('[role=\"slider\"]')?.dispatchEvent(new KeyboardEvent('keydown', { key: '${key}', bubbles: true, cancelable: true }))")
     }
 
     @Override

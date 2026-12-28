@@ -22,9 +22,9 @@ import sc.tyro.core.component.Item
 import sc.tyro.web.CssIdentifier
 
 /**
- * Spartan UI Helm Select Group ({@code hlm-select-group}).
+ * Spartan UI Helm Select Group ({@code hlm-select-group} or {@code [hlmSelectGroup]}).
  */
-@CssIdentifier('hlm-select-group')
+@CssIdentifier('[data-slot="select-group"]')
 class SelectGroup extends Group {
     @Override
     Object value() {

@@ -35,6 +35,15 @@ import { HlmRadioGroupImports } from '@spartan-ng/helm/radio-group';
       </hlm-radio-group>
 
       <p id="selected-plan" class="text-sm text-muted-foreground">Selected: {{ plan() }}</p>
+
+      <hlm-radio-group id="disabled-group" [disabled]="true" value="locked">
+        <label class="flex items-center gap-3" hlmLabel>
+          <hlm-radio value="locked">
+            <hlm-radio-indicator indicator />
+          </hlm-radio>
+          Group Disabled
+        </label>
+      </hlm-radio-group>
     </div>
   `,
 })

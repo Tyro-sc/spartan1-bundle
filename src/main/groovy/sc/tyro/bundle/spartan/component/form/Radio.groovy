@@ -45,7 +45,8 @@ class Radio extends sc.tyro.core.component.Radio {
 
     @Override
     boolean enabled() {
-        !SpartanDom.isAriaOrDataDisabled(provider, id())
+        !SpartanDom.isAriaOrDataDisabled(provider, id()) &&
+                !provider.check(id(), "Boolean(it.querySelector('brn-radio[data-disabled=\"true\"], input[type=\"radio\"]:disabled'))")
     }
 
     String value() {
