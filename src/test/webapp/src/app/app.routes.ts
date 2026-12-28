@@ -1,7 +1,9 @@
 import { Routes } from '@angular/router';
 import { AccordionPage } from './pages/accordion-page';
+import { AlertDialogPage } from './pages/alert-dialog-page';
 import { CheckboxPage } from './pages/checkbox-page';
 import { CollapsiblePage } from './pages/collapsible-page';
+import { DialogPage } from './pages/dialog-page';
 import { InputOtpPage } from './pages/input-otp-page';
 import { NativePage } from './pages/native-page';
 import { RadioGroupPage } from './pages/radio-group-page';
@@ -24,4 +26,6 @@ export const routes: Routes = [
   { path: 'accordion', component: AccordionPage },
   { path: 'collapsible', component: CollapsiblePage },
   { path: 'tabs', component: TabsPage },
+  { path: 'dialog', component: DialogPage },
+  { path: 'alert-dialog', component: AlertDialogPage },
 ];

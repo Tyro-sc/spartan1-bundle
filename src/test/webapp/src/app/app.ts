@@ -25,5 +25,7 @@ export class App {
     { label: 'Accordion', path: '/accordion' },
     { label: 'Collapsible', path: '/collapsible' },
     { label: 'Tabs', path: '/tabs' },
+    { label: 'Dialog', path: '/dialog' },
+    { label: 'Alert Dialog', path: '/alert-dialog' },
   ];
 }

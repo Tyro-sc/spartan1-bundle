@@ -30,6 +30,11 @@ class SpartanSeleniumProvider extends SeleniumProvider {
     }
 
     @Override
+    boolean visible(Component component) {
+        check(component.id(), 'Boolean(it && (it.offsetWidth || it.offsetHeight || it.getClientRects().length))')
+    }
+
+    @Override
     <T extends Component> List<T> findAll(Class<T> clazz) {
         filterWrappedHtml5(super.findAll(clazz))
     }

@@ -22,6 +22,8 @@ import sc.tyro.bundle.spartan.component.form.InputOtp
 import sc.tyro.bundle.spartan.component.form.RadioGroup
 import sc.tyro.bundle.spartan.component.form.Toggle
 import sc.tyro.bundle.spartan.component.form.ToggleGroup
+import sc.tyro.bundle.spartan.component.overlay.AlertDialog
+import sc.tyro.bundle.spartan.component.overlay.Dialog
 import sc.tyro.core.Tyro
 import sc.tyro.core.component.Component
 
@@ -56,5 +58,17 @@ class SpartanDsl {
 
     static Tabs tabs(String selector) {
         Tyro.$(selector) as Tabs
+    }
+
+    static Dialog dialog() {
+        Tyro.$('[data-slot="dialog-content"]') as Dialog
+    }
+
+    static void close(Dialog dialog) {
+        dialog.close()
+    }
+
+    static AlertDialog alertDialog() {
+        Tyro.$('[data-slot="alert-dialog-content"]') as AlertDialog
     }
 }
