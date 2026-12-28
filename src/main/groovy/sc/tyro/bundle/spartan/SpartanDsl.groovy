@@ -25,7 +25,10 @@ import sc.tyro.bundle.spartan.component.form.ToggleGroup
 import sc.tyro.bundle.spartan.component.overlay.AlertDialog
 import sc.tyro.bundle.spartan.component.overlay.Dialog
 import sc.tyro.bundle.spartan.component.overlay.Drawer
+import sc.tyro.bundle.spartan.component.overlay.HoverCard
+import sc.tyro.bundle.spartan.component.overlay.Popover
 import sc.tyro.bundle.spartan.component.overlay.Sheet
+import sc.tyro.bundle.spartan.component.overlay.Tooltip
 import sc.tyro.core.Tyro
 import sc.tyro.core.component.Component
 
@@ -88,5 +91,17 @@ class SpartanDsl {
 
     static void close(Drawer drawer) {
         drawer.close()
+    }
+
+    static Popover popover() {
+        Tyro.$('[data-slot="popover-content"]') as Popover
+    }
+
+    static HoverCard hoverCard() {
+        Tyro.$('[data-slot="hover-card-content"]') as HoverCard
+    }
+
+    static Tooltip tooltip() {
+        Tyro.$('[data-slot="tooltip-content"], [role="tooltip"]') as Tooltip
     }
 }

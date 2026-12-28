@@ -29,5 +29,8 @@ export class App {
     { label: 'Alert Dialog', path: '/alert-dialog' },
     { label: 'Sheet', path: '/sheet' },
     { label: 'Drawer', path: '/drawer' },
+    { label: 'Popover', path: '/popover' },
+    { label: 'Hover Card', path: '/hover-card' },
+    { label: 'Tooltip', path: '/tooltip' },
   ];
 }

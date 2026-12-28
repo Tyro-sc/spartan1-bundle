@@ -5,8 +5,10 @@ import { CheckboxPage } from './pages/checkbox-page';
 import { CollapsiblePage } from './pages/collapsible-page';
 import { DialogPage } from './pages/dialog-page';
 import { DrawerPage } from './pages/drawer-page';
+import { HoverCardPage } from './pages/hover-card-page';
 import { InputOtpPage } from './pages/input-otp-page';
 import { NativePage } from './pages/native-page';
+import { PopoverPage } from './pages/popover-page';
 import { RadioGroupPage } from './pages/radio-group-page';
 import { SelectPage } from './pages/select-page';
 import { SheetPage } from './pages/sheet-page';
@@ -14,6 +16,7 @@ import { SliderPage } from './pages/slider-page';
 import { SwitchPage } from './pages/switch-page';
 import { TabsPage } from './pages/tabs-page';
 import { TogglePage } from './pages/toggle-page';
+import { TooltipPage } from './pages/tooltip-page';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'native', pathMatch: 'full' },
@@ -32,4 +35,7 @@ export const routes: Routes = [
   { path: 'alert-dialog', component: AlertDialogPage },
   { path: 'sheet', component: SheetPage },
   { path: 'drawer', component: DrawerPage },
+  { path: 'popover', component: PopoverPage },
+  { path: 'hover-card', component: HoverCardPage },
+  { path: 'tooltip', component: TooltipPage },
 ];
