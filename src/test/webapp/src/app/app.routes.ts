@@ -8,6 +8,7 @@ import { RadioGroupPage } from './pages/radio-group-page';
 import { SelectPage } from './pages/select-page';
 import { SliderPage } from './pages/slider-page';
 import { SwitchPage } from './pages/switch-page';
+import { TabsPage } from './pages/tabs-page';
 import { TogglePage } from './pages/toggle-page';
 
 export const routes: Routes = [
@@ -22,4 +23,5 @@ export const routes: Routes = [
   { path: 'input-otp', component: InputOtpPage },
   { path: 'accordion', component: AccordionPage },
   { path: 'collapsible', component: CollapsiblePage },
+  { path: 'tabs', component: TabsPage },
 ];

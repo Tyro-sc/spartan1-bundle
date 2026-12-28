@@ -26,7 +26,8 @@
       "@spartan-ng/helm/toggle-group": ["./src/libs/ui/toggle-group/src/index.ts"],
       "@spartan-ng/helm/input-otp": ["./src/libs/ui/input-otp/src/index.ts"],
       "@spartan-ng/helm/accordion": ["./src/libs/ui/accordion/src/index.ts"],
-      "@spartan-ng/helm/collapsible": ["./src/libs/ui/collapsible/src/index.ts"]
+      "@spartan-ng/helm/collapsible": ["./src/libs/ui/collapsible/src/index.ts"],
+      "@spartan-ng/helm/tabs": ["./src/libs/ui/tabs/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

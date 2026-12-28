@@ -24,5 +24,6 @@ export class App {
     { label: 'Input OTP', path: '/input-otp' },
     { label: 'Accordion', path: '/accordion' },
     { label: 'Collapsible', path: '/collapsible' },
+    { label: 'Tabs', path: '/tabs' },
   ];
 }
