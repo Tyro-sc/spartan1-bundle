@@ -1,0 +1,17 @@
+<div class="flex min-h-screen bg-background text-foreground">
+  <aside class="w-60 shrink-0 border-r border-border p-4">
+    <div class="mb-6 text-lg font-bold tracking-tight">Spartan UI Showcase</div>
+    <nav aria-label="Components" class="flex flex-col gap-1">
+      @for (item of navItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="bg-accent text-accent-foreground font-medium"
+          class="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+        >{{ item.label }}</a>
+      }
+    </nav>
+  </aside>
+  <main class="flex-1 p-8">
+    <router-outlet />
+  </main>
+</div>

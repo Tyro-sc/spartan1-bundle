@@ -1,0 +1,26 @@
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+
+export interface NavItem {
+  label: string;
+  path: string;
+}
+
+@Component({
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  selector: 'app-root',
+  styleUrl: './app.css',
+  templateUrl: './app.html',
+})
+export class App {
+  protected readonly navItems: NavItem[] = [
+    { label: 'Native HTML5', path: '/native' },
+    { label: 'Checkbox', path: '/checkbox' },
+    { label: 'Switch', path: '/switch' },
+    { label: 'Radio Group', path: '/radio-group' },
+    { label: 'Select', path: '/select' },
+    { label: 'Slider', path: '/slider' },
+    { label: 'Toggle', path: '/toggle' },
+    { label: 'Input OTP', path: '/input-otp' },
+  ];
+}

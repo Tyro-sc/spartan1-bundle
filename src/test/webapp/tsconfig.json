@@ -1,0 +1,41 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "paths": {
+      "@spartan-ng/helm/button": ["./src/libs/ui/button/src/index.ts"],
+      "@spartan-ng/helm/utils": ["./src/libs/ui/utils/src/index.ts"],
+      "@spartan-ng/helm/input": ["./src/libs/ui/input/src/index.ts"],
+      "@spartan-ng/helm/label": ["./src/libs/ui/label/src/index.ts"],
+      "@spartan-ng/helm/table": ["./src/libs/ui/table/src/index.ts"],
+      "@spartan-ng/helm/checkbox": ["./src/libs/ui/checkbox/src/index.ts"],
+      "@spartan-ng/helm/switch": ["./src/libs/ui/switch/src/index.ts"],
+      "@spartan-ng/helm/radio-group": ["./src/libs/ui/radio-group/src/index.ts"],
+      "@spartan-ng/helm/select": ["./src/libs/ui/select/src/index.ts"],
+      "@spartan-ng/helm/slider": ["./src/libs/ui/slider/src/index.ts"],
+      "@spartan-ng/helm/toggle": ["./src/libs/ui/toggle/src/index.ts"],
+      "@spartan-ng/helm/toggle-group": ["./src/libs/ui/toggle-group/src/index.ts"],
+      "@spartan-ng/helm/input-otp": ["./src/libs/ui/input-otp/src/index.ts"]
+    }
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    }
+  ]
+}
