@@ -18,5 +18,6 @@ export class App {
     { label: 'Checkbox', path: '/checkbox' },
     { label: 'Switch', path: '/switch' },
     { label: 'Radio Group', path: '/radio-group' },
+    { label: 'Select', path: '/select' },
   ];
 }

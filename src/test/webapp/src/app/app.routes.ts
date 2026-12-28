@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { CheckboxPage } from './pages/checkbox-page';
 import { NativePage } from './pages/native-page';
 import { RadioGroupPage } from './pages/radio-group-page';
+import { SelectPage } from './pages/select-page';
 import { SwitchPage } from './pages/switch-page';
 
 export const routes: Routes = [
@@ -10,4 +11,5 @@ export const routes: Routes = [
   { path: 'checkbox', component: CheckboxPage },
   { path: 'switch', component: SwitchPage },
   { path: 'radio-group', component: RadioGroupPage },
+  { path: 'select', component: SelectPage },
 ];
