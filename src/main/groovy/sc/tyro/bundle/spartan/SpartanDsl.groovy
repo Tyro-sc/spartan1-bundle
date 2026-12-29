@@ -22,6 +22,7 @@ import sc.tyro.bundle.spartan.component.form.InputOtp
 import sc.tyro.bundle.spartan.component.form.RadioGroup
 import sc.tyro.bundle.spartan.component.form.Toggle
 import sc.tyro.bundle.spartan.component.form.ToggleGroup
+import sc.tyro.bundle.spartan.component.navigation.Command
 import sc.tyro.bundle.spartan.component.navigation.Menubar
 import sc.tyro.bundle.spartan.component.navigation.NavigationMenu
 import sc.tyro.bundle.spartan.component.overlay.AlertDialog
@@ -123,5 +124,9 @@ class SpartanDsl {
 
     static NavigationMenu navigationMenu(String selector) {
         Tyro.$(selector) as NavigationMenu
+    }
+
+    static Command command(String selector) {
+        Tyro.$(selector) as Command
     }
 }

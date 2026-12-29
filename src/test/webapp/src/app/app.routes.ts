@@ -3,6 +3,7 @@ import { AccordionPage } from './pages/accordion-page';
 import { AlertDialogPage } from './pages/alert-dialog-page';
 import { CheckboxPage } from './pages/checkbox-page';
 import { CollapsiblePage } from './pages/collapsible-page';
+import { CommandPage } from './pages/command-page';
 import { ContextMenuPage } from './pages/context-menu-page';
 import { DialogPage } from './pages/dialog-page';
 import { DrawerPage } from './pages/drawer-page';
@@ -46,4 +47,5 @@ export const routes: Routes = [
   { path: 'context-menu', component: ContextMenuPage },
   { path: 'menubar', component: MenubarPage },
   { path: 'navigation-menu', component: NavigationMenuPage },
+  { path: 'command', component: CommandPage },
 ];

@@ -36,5 +36,6 @@ export class App {
     { label: 'Context Menu', path: '/context-menu' },
     { label: 'Menubar', path: '/menubar' },
     { label: 'Navigation Menu', path: '/navigation-menu' },
+    { label: 'Command', path: '/command' },
   ];
 }
