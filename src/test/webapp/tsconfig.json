@@ -58,7 +58,9 @@
       "@spartan-ng/helm/skeleton": ["./src/libs/ui/skeleton/src/index.ts"],
       "@spartan-ng/helm/carousel": ["./src/libs/ui/carousel/src/index.ts"],
       "@spartan-ng/helm/autocomplete": ["./src/libs/ui/autocomplete/src/index.ts"],
-      "@spartan-ng/helm/combobox": ["./src/libs/ui/combobox/src/index.ts"]
+      "@spartan-ng/helm/combobox": ["./src/libs/ui/combobox/src/index.ts"],
+      "@spartan-ng/helm/calendar": ["./src/libs/ui/calendar/src/index.ts"],
+      "@spartan-ng/helm/date-picker": ["./src/libs/ui/date-picker/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

@@ -52,5 +52,7 @@ export class App {
     { label: 'Carousel', path: '/carousel' },
     { label: 'Autocomplete', path: '/autocomplete' },
     { label: 'Combobox', path: '/combobox' },
+    { label: 'Calendar', path: '/calendar' },
+    { label: 'Date Picker', path: '/date-picker' },
   ];
 }

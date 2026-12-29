@@ -16,8 +16,10 @@
 package sc.tyro.bundle.spartan
 
 import sc.tyro.bundle.spartan.component.data.Autocomplete
+import sc.tyro.bundle.spartan.component.data.Calendar
 import sc.tyro.bundle.spartan.component.data.Carousel
 import sc.tyro.bundle.spartan.component.data.Combobox
+import sc.tyro.bundle.spartan.component.data.DatePicker
 import sc.tyro.bundle.spartan.component.disclosure.Accordion
 import sc.tyro.bundle.spartan.component.disclosure.Collapsible
 import sc.tyro.bundle.spartan.component.disclosure.Tabs
@@ -206,5 +208,13 @@ class SpartanDsl {
 
     static Combobox combobox(String selector) {
         Tyro.$(selector) as Combobox
+    }
+
+    static Calendar calendar(String selector) {
+        Tyro.$(selector) as Calendar
+    }
+
+    static DatePicker datePicker(String selector) {
+        Tyro.$(selector) as DatePicker
     }
 }

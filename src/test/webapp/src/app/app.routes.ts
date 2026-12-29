@@ -6,6 +6,7 @@ import { AutocompletePage } from './pages/autocomplete-page';
 import { AvatarPage } from './pages/avatar-page';
 import { BadgePage } from './pages/badge-page';
 import { BreadcrumbPage } from './pages/breadcrumb-page';
+import { CalendarPage } from './pages/calendar-page';
 import { CardPage } from './pages/card-page';
 import { CarouselPage } from './pages/carousel-page';
 import { CheckboxPage } from './pages/checkbox-page';
@@ -13,6 +14,7 @@ import { CollapsiblePage } from './pages/collapsible-page';
 import { ComboboxPage } from './pages/combobox-page';
 import { CommandPage } from './pages/command-page';
 import { ContextMenuPage } from './pages/context-menu-page';
+import { DatePickerPage } from './pages/date-picker-page';
 import { DialogPage } from './pages/dialog-page';
 import { DrawerPage } from './pages/drawer-page';
 import { DropdownMenuPage } from './pages/dropdown-menu-page';
@@ -78,4 +80,6 @@ export const routes: Routes = [
   { path: 'carousel', component: CarouselPage },
   { path: 'autocomplete', component: AutocompletePage },
   { path: 'combobox', component: ComboboxPage },
+  { path: 'calendar', component: CalendarPage },
+  { path: 'date-picker', component: DatePickerPage },
 ];
