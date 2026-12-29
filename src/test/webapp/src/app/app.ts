@@ -45,5 +45,6 @@ export class App {
     { label: 'Card', path: '/card' },
     { label: 'Avatar', path: '/avatar' },
     { label: 'Field', path: '/field' },
+    { label: 'Sonner', path: '/sonner' },
   ];
 }

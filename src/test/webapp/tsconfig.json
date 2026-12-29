@@ -50,7 +50,8 @@
       "@spartan-ng/helm/card": ["./src/libs/ui/card/src/index.ts"],
       "@spartan-ng/helm/avatar": ["./src/libs/ui/avatar/src/index.ts"],
       "@spartan-ng/helm/field": ["./src/libs/ui/field/src/index.ts"],
-      "@spartan-ng/helm/separator": ["./src/libs/ui/separator/src/index.ts"]
+      "@spartan-ng/helm/separator": ["./src/libs/ui/separator/src/index.ts"],
+      "@spartan-ng/helm/sonner": ["./src/libs/ui/sonner/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

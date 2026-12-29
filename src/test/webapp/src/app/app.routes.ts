@@ -25,6 +25,7 @@ import { RadioGroupPage } from './pages/radio-group-page';
 import { SelectPage } from './pages/select-page';
 import { SheetPage } from './pages/sheet-page';
 import { SliderPage } from './pages/slider-page';
+import { SonnerPage } from './pages/sonner-page';
 import { SpinnerPage } from './pages/spinner-page';
 import { SwitchPage } from './pages/switch-page';
 import { TabsPage } from './pages/tabs-page';
@@ -64,4 +65,5 @@ export const routes: Routes = [
   { path: 'card', component: CardPage },
   { path: 'avatar', component: AvatarPage },
   { path: 'field', component: FieldPage },
+  { path: 'sonner', component: SonnerPage },
 ];

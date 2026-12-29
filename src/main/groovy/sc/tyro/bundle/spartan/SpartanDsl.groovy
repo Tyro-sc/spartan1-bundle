@@ -25,6 +25,7 @@ import sc.tyro.bundle.spartan.component.feedback.Card
 import sc.tyro.bundle.spartan.component.feedback.Empty
 import sc.tyro.bundle.spartan.component.feedback.Field
 import sc.tyro.bundle.spartan.component.feedback.Spinner
+import sc.tyro.bundle.spartan.component.feedback.Toast
 import sc.tyro.bundle.spartan.component.form.InputOtp
 import sc.tyro.bundle.spartan.component.form.RadioGroup
 import sc.tyro.bundle.spartan.component.form.Toggle
@@ -163,5 +164,17 @@ class SpartanDsl {
 
     static Field formField(String selector) {
         Tyro.$(selector) as Field
+    }
+
+    static Toast toast() {
+        Tyro.$('[data-sonner-toast]') as Toast
+    }
+
+    static List<Toast> toasts() {
+        Tyro.findAll(Toast)
+    }
+
+    static void dismiss(Toast toast) {
+        toast.dismiss()
     }
 }
