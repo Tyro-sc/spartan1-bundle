@@ -15,10 +15,25 @@
  */
 package sc.tyro.bundle.spartan
 
+import sc.tyro.bundle.spartan.component.disclosure.Accordion
+import sc.tyro.bundle.spartan.component.disclosure.Collapsible
+import sc.tyro.bundle.spartan.component.disclosure.Tabs
 import sc.tyro.bundle.spartan.component.form.InputOtp
 import sc.tyro.bundle.spartan.component.form.RadioGroup
 import sc.tyro.bundle.spartan.component.form.Toggle
 import sc.tyro.bundle.spartan.component.form.ToggleGroup
+import sc.tyro.bundle.spartan.component.navigation.Command
+import sc.tyro.bundle.spartan.component.navigation.Menubar
+import sc.tyro.bundle.spartan.component.navigation.NavigationMenu
+import sc.tyro.bundle.spartan.component.overlay.AlertDialog
+import sc.tyro.bundle.spartan.component.overlay.ContextMenu
+import sc.tyro.bundle.spartan.component.overlay.Dialog
+import sc.tyro.bundle.spartan.component.overlay.Drawer
+import sc.tyro.bundle.spartan.component.overlay.DropdownMenu
+import sc.tyro.bundle.spartan.component.overlay.HoverCard
+import sc.tyro.bundle.spartan.component.overlay.Popover
+import sc.tyro.bundle.spartan.component.overlay.Sheet
+import sc.tyro.bundle.spartan.component.overlay.Tooltip
 import sc.tyro.core.Tyro
 import sc.tyro.core.component.Component
 
@@ -41,5 +56,77 @@ class SpartanDsl {
 
     static InputOtp inputOtp(String selector) {
         Tyro.$(selector) as InputOtp
+    }
+
+    static Accordion accordion(String selector) {
+        Tyro.$(selector) as Accordion
+    }
+
+    static Collapsible collapsible(String selector) {
+        Tyro.$(selector) as Collapsible
+    }
+
+    static Tabs tabs(String selector) {
+        Tyro.$(selector) as Tabs
+    }
+
+    static Dialog dialog() {
+        Tyro.$('[data-slot="dialog-content"]') as Dialog
+    }
+
+    static void close(Dialog dialog) {
+        dialog.close()
+    }
+
+    static AlertDialog alertDialog() {
+        Tyro.$('[data-slot="alert-dialog-content"]') as AlertDialog
+    }
+
+    static Sheet sheet() {
+        Tyro.$('[data-slot="sheet-content"]') as Sheet
+    }
+
+    static void close(Sheet sheet) {
+        sheet.close()
+    }
+
+    static Drawer drawer() {
+        Tyro.$('[data-slot="drawer-content"]') as Drawer
+    }
+
+    static void close(Drawer drawer) {
+        drawer.close()
+    }
+
+    static Popover popover() {
+        Tyro.$('[data-slot="popover-content"]') as Popover
+    }
+
+    static HoverCard hoverCard() {
+        Tyro.$('[data-slot="hover-card-content"]') as HoverCard
+    }
+
+    static Tooltip tooltip() {
+        Tyro.$('[data-slot="tooltip-content"], [role="tooltip"]') as Tooltip
+    }
+
+    static DropdownMenu dropdownMenu() {
+        Tyro.$('[data-slot="dropdown-menu"]') as DropdownMenu
+    }
+
+    static ContextMenu contextMenu() {
+        Tyro.$('[data-slot="dropdown-menu"]') as ContextMenu
+    }
+
+    static Menubar menubar(String selector) {
+        Tyro.$(selector) as Menubar
+    }
+
+    static NavigationMenu navigationMenu(String selector) {
+        Tyro.$(selector) as NavigationMenu
+    }
+
+    static Command command(String selector) {
+        Tyro.$(selector) as Command
     }
 }

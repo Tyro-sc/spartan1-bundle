@@ -28,9 +28,11 @@ switchOn findByLabel('Airplane Mode', Switch, null)
 on dropdown('Fruit') select 'Apple'
 ```
 
-## Wave 1 Supported Components
+## Supported Components
 
 Native HTML5 wrappers (`hlmBtn`, `hlmInput`, `hlmLabel`, `hlmNativeSelect`, `hlmTable`, `hlmKbd`) work directly through `tyro-web`.
+
+### Wave 1 — Form Controls
 
 | Spartan Component | Tyro Class | Base / Capabilities |
 |---|---|---|
@@ -41,6 +43,41 @@ Native HTML5 wrappers (`hlmBtn`, `hlmInput`, `hlmLabel`, `hlmNativeSelect`, `hlm
 | `hlm-slider` | `Slider` | `RangeField` |
 | `button[hlmToggle]` / `hlm-toggle-group` | `Toggle`, `ToggleGroup`, `ToggleGroupItem` | `SwitchSupport`, `ItemSupport`, `Selectable`, `UnSelectable` |
 | `hlm-input-otp` | `InputOtp` | `ValueSupport`, `LengthSupport`, `Clearable`, `EmptySupport` |
+
+### Wave 2 — Disclosure, Overlays & Menus
+
+| Spartan Component | Tyro Class | Base / Capabilities |
+|---|---|---|
+| `hlm-accordion` / `hlm-accordion-item` | `Accordion`, `AccordionItem` | `CollapseSupport`, `TitleSupport`, `TextSupport` |
+| `hlm-collapsible` | `Collapsible` | `CollapseSupport`, `TextSupport` |
+| `hlm-tabs` / `[hlmTabsTrigger]` | `Tabs`, `Tab` | `ItemSupport`, `Selectable`, `TextSupport`, `CustomSelectable` |
+| `hlm-dialog-content` | `Dialog` | `TitleSupport`, `TextSupport`, `close()` |
+| `hlm-alert-dialog-content` | `AlertDialog` | `TitleSupport`, `TextSupport`, `cancel()`, `confirm()` |
+| `hlm-sheet-content` | `Sheet` | `TitleSupport`, `TextSupport`, `close()` |
+| `hlm-drawer-content` | `Drawer` | `TitleSupport`, `TextSupport`, `close()` |
+| `hlm-popover-content` | `Popover` | `TextSupport` |
+| `hlm-hover-card-content` | `HoverCard` | `TextSupport` |
+| `[hlmTooltip]` | `Tooltip` | `TextSupport` |
+| `hlm-dropdown-menu` / `[hlmDropdownMenuItem]` | `DropdownMenu`, `MenuItem` | `ItemSupport`, `Selectable`, `CustomSelectable` |
+| `[hlmContextMenuTrigger]` | `ContextMenu` | `DropdownMenu` (opened via `rightClickOn`) |
+| `hlm-menubar` | `Menubar` | `triggers()`, `open(String)` |
+| `nav[hlmNavigationMenu]` | `NavigationMenu` | `triggers()`, `open(String)`, `link(String)` |
+| `hlm-command` / `hlm-command-group` / `[hlmCommandItem]` | `Command`, `CommandGroup`, `CommandItem` | `ItemSupport`, `GroupSupport`, `Selectable`, `EmptySupport`, `search(String)` |
+
+```groovy
+clickOn button('Edit Profile')
+def d = dialog()
+d.should {
+    be visible
+    have title('Edit Profile')
+}
+close d
+d.should { be hidden }
+
+def cmd = command('#app-command')
+cmd.search('Calc')
+on cmd select 'Calculator'
+```
 
 ## Development & Testing
 

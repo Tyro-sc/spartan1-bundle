@@ -30,25 +30,36 @@ class SpartanSeleniumProvider extends SeleniumProvider {
     }
 
     @Override
+    boolean visible(Component component) {
+        check(component.id(), 'Boolean(it && (it.offsetWidth || it.offsetHeight || it.getClientRects().length))')
+    }
+
+    @Override
     <T extends Component> List<T> findAll(Class<T> clazz) {
-        filterWrappedHtml5(super.findAll(clazz))
+        deduplicateMatches(super.findAll(clazz), clazz)
     }
 
     @Override
     <T extends Component> List<T> findAll(Class<T> clazz, Component parent) {
-        filterWrappedHtml5(super.findAll(clazz, parent))
+        deduplicateMatches(super.findAll(clazz, parent), clazz)
     }
 
-    private <T extends Component> List<T> filterWrappedHtml5(List<T> components) {
+    private <T extends Component> List<T> deduplicateMatches(List<T> components, Class<T> requestedType) {
         List<T> spartanMatches = components.findAll { it.class.name.startsWith('sc.tyro.bundle.spartan.') }
-        if (spartanMatches.empty) {
-            return components
-        }
-        components.findAll { T c ->
+        List<T> filtered = spartanMatches.empty ? components : components.findAll { T c ->
             if (!c.class.name.startsWith('sc.tyro.bundle.html5.')) {
                 return true
             }
             !spartanMatches.any { T spartan -> spartan.id() == c.id() || contains(spartan, c) }
         }
+        Map<String, T> byId = new LinkedHashMap<>()
+        for (T c : filtered) {
+            String cid = c.id()
+            T existing = byId.get(cid)
+            if (existing == null || (c.class == requestedType && existing.class != requestedType)) {
+                byId.put(cid, c)
+            }
+        }
+        new ArrayList<T>(byId.values())
     }
 }

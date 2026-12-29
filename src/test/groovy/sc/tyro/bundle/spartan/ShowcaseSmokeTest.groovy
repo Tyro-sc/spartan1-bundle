@@ -22,13 +22,14 @@ import sc.tyro.bundle.html5.table.Table
 import sc.tyro.core.component.datagrid.DataGrid
 import sc.tyro.core.component.field.TextField
 
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class ShowcaseSmokeTest {
     @Test
     void 'root redirect, sidebar navigation, and deep link render showcase pages'() {
-        visit SpartanTestExtension.BASE_URL
+        visit BASE_URL
 
         button('Save').should {
             be visible

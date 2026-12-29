@@ -20,13 +20,14 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import sc.tyro.core.component.CheckBox
 
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class CheckBoxTest {
     @BeforeEach
     void open() {
-        visit "${SpartanTestExtension.BASE_URL}checkbox"
+        visit "${BASE_URL}checkbox"
     }
 
     @Test

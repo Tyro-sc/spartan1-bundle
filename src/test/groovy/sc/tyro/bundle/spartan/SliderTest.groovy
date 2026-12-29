@@ -21,13 +21,14 @@ import org.junit.jupiter.api.extension.ExtendWith
 import sc.tyro.bundle.html5.P
 import sc.tyro.core.component.field.RangeField
 
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class SliderTest {
     @BeforeEach
     void open() {
-        visit "${SpartanTestExtension.BASE_URL}slider"
+        visit "${BASE_URL}slider"
     }
 
     @Test

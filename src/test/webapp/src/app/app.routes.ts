@@ -1,12 +1,27 @@
 import { Routes } from '@angular/router';
+import { AccordionPage } from './pages/accordion-page';
+import { AlertDialogPage } from './pages/alert-dialog-page';
 import { CheckboxPage } from './pages/checkbox-page';
+import { CollapsiblePage } from './pages/collapsible-page';
+import { CommandPage } from './pages/command-page';
+import { ContextMenuPage } from './pages/context-menu-page';
+import { DialogPage } from './pages/dialog-page';
+import { DrawerPage } from './pages/drawer-page';
+import { DropdownMenuPage } from './pages/dropdown-menu-page';
+import { HoverCardPage } from './pages/hover-card-page';
 import { InputOtpPage } from './pages/input-otp-page';
+import { MenubarPage } from './pages/menubar-page';
 import { NativePage } from './pages/native-page';
+import { NavigationMenuPage } from './pages/navigation-menu-page';
+import { PopoverPage } from './pages/popover-page';
 import { RadioGroupPage } from './pages/radio-group-page';
 import { SelectPage } from './pages/select-page';
+import { SheetPage } from './pages/sheet-page';
 import { SliderPage } from './pages/slider-page';
 import { SwitchPage } from './pages/switch-page';
+import { TabsPage } from './pages/tabs-page';
 import { TogglePage } from './pages/toggle-page';
+import { TooltipPage } from './pages/tooltip-page';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'native', pathMatch: 'full' },
@@ -18,4 +33,19 @@ export const routes: Routes = [
   { path: 'slider', component: SliderPage },
   { path: 'toggle', component: TogglePage },
   { path: 'input-otp', component: InputOtpPage },
+  { path: 'accordion', component: AccordionPage },
+  { path: 'collapsible', component: CollapsiblePage },
+  { path: 'tabs', component: TabsPage },
+  { path: 'dialog', component: DialogPage },
+  { path: 'alert-dialog', component: AlertDialogPage },
+  { path: 'sheet', component: SheetPage },
+  { path: 'drawer', component: DrawerPage },
+  { path: 'popover', component: PopoverPage },
+  { path: 'hover-card', component: HoverCardPage },
+  { path: 'tooltip', component: TooltipPage },
+  { path: 'dropdown-menu', component: DropdownMenuPage },
+  { path: 'context-menu', component: ContextMenuPage },
+  { path: 'menubar', component: MenubarPage },
+  { path: 'navigation-menu', component: NavigationMenuPage },
+  { path: 'command', component: CommandPage },
 ];

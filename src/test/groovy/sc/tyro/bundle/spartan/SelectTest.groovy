@@ -21,13 +21,14 @@ import org.junit.jupiter.api.extension.ExtendWith
 import sc.tyro.core.component.Button
 import sc.tyro.core.component.Dropdown
 
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class SelectTest {
     @BeforeEach
     void open() {
-        visit "${SpartanTestExtension.BASE_URL}select"
+        visit "${BASE_URL}select"
     }
 
     @Test
