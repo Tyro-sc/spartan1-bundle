@@ -22,13 +22,14 @@ import sc.tyro.bundle.spartan.component.feedback.Card
 import sc.tyro.bundle.spartan.component.feedback.Field
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class ContainersAndFieldTest {
     @Test
     void 'read Spartan Card title and description'() {
-        visit "${SpartanTestExtension.BASE_URL}card"
+        visit "${BASE_URL}card"
 
         Card c = card('#project-card')
         c.should {
@@ -40,7 +41,7 @@ class ContainersAndFieldTest {
 
     @Test
     void 'read Spartan Avatar fallback text'() {
-        visit "${SpartanTestExtension.BASE_URL}avatar"
+        visit "${BASE_URL}avatar"
 
         Avatar a = avatar('#user-avatar')
         a.should {
@@ -51,7 +52,7 @@ class ContainersAndFieldTest {
 
     @Test
     void 'assert Spartan Field label, error message, and valid state'() {
-        visit "${SpartanTestExtension.BASE_URL}field"
+        visit "${BASE_URL}field"
 
         Field f = formField('#email-field')
         f.should {

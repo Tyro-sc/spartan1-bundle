@@ -22,13 +22,14 @@ import sc.tyro.bundle.spartan.component.data.Calendar
 import sc.tyro.bundle.spartan.component.data.DatePicker
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class DateControlsTest {
     @Test
     void 'navigate months and select a day in Spartan Calendar'() {
-        visit "${SpartanTestExtension.BASE_URL}calendar"
+        visit "${BASE_URL}calendar"
 
         Calendar cal = calendar('#demo-calendar')
         cal.should { be visible }
@@ -44,7 +45,7 @@ class DateControlsTest {
 
     @Test
     void 'open Spartan DatePicker popover and select a date'() {
-        visit "${SpartanTestExtension.BASE_URL}date-picker"
+        visit "${BASE_URL}date-picker"
 
         DatePicker dp = datePicker('#demo-date-picker')
         dp.should {

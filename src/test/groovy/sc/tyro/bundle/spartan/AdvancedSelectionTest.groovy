@@ -22,13 +22,14 @@ import sc.tyro.bundle.spartan.component.data.Autocomplete
 import sc.tyro.bundle.spartan.component.data.Combobox
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class AdvancedSelectionTest {
     @Test
     void 'search and select an option in Spartan Autocomplete'() {
-        visit "${SpartanTestExtension.BASE_URL}autocomplete"
+        visit "${BASE_URL}autocomplete"
 
         Autocomplete ac = autocomplete('#framework-autocomplete')
         ac.should { be visible }
@@ -43,7 +44,7 @@ class AdvancedSelectionTest {
 
     @Test
     void 'search and select an option in Spartan Combobox'() {
-        visit "${SpartanTestExtension.BASE_URL}combobox"
+        visit "${BASE_URL}combobox"
 
         Combobox cb = combobox('#fruit-combobox')
         cb.should { be visible }

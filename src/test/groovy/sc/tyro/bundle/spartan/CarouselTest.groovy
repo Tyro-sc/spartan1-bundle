@@ -20,13 +20,14 @@ import org.junit.jupiter.api.extension.ExtendWith
 import sc.tyro.bundle.spartan.component.data.Carousel
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class CarouselTest {
     @Test
     void 'navigate Spartan Carousel slides and verify bounds'() {
-        visit "${SpartanTestExtension.BASE_URL}carousel"
+        visit "${BASE_URL}carousel"
 
         Carousel c = carousel('#demo-carousel')
         c.should { be visible }

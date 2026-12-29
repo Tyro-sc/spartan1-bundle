@@ -23,13 +23,14 @@ import sc.tyro.bundle.spartan.component.navigation.Pagination
 import sc.tyro.bundle.spartan.component.navigation.Sidebar
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class NavigationTest {
     @Test
     void 'read Spartan Breadcrumb trail and current page'() {
-        visit "${SpartanTestExtension.BASE_URL}breadcrumb"
+        visit "${BASE_URL}breadcrumb"
 
         Breadcrumb bc = breadcrumb('#page-breadcrumb')
         bc.should { be visible }
@@ -39,7 +40,7 @@ class NavigationTest {
 
     @Test
     void 'navigate Spartan Pagination pages'() {
-        visit "${SpartanTestExtension.BASE_URL}pagination"
+        visit "${BASE_URL}pagination"
 
         Pagination p = pagination('#items-pagination')
         p.should {
@@ -61,7 +62,7 @@ class NavigationTest {
 
     @Test
     void 'collapse and expand Spartan Sidebar'() {
-        visit "${SpartanTestExtension.BASE_URL}sidebar"
+        visit "${BASE_URL}sidebar"
 
         Sidebar sb = sidebar('#demo-sidebar')
         sb.should {

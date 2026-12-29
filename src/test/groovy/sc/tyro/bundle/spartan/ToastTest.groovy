@@ -20,13 +20,14 @@ import org.junit.jupiter.api.extension.ExtendWith
 import sc.tyro.bundle.spartan.component.feedback.Toast
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class ToastTest {
     @Test
     void 'trigger sonner toast, verify title and description, and dismiss it'() {
-        visit "${SpartanTestExtension.BASE_URL}sonner"
+        visit "${BASE_URL}sonner"
 
         clickOn button('Show Toast')
         Toast t = toast()

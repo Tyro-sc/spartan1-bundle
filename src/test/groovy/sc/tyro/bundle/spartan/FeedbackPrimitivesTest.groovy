@@ -24,13 +24,14 @@ import sc.tyro.bundle.spartan.component.feedback.Spinner
 import sc.tyro.core.component.ProgressBar
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class FeedbackPrimitivesTest {
     @Test
     void 'read and update Spartan Progress via tyro-core ProgressBar'() {
-        visit "${SpartanTestExtension.BASE_URL}progress"
+        visit "${BASE_URL}progress"
 
         ProgressBar pb = progressBar('Upload progress')
         pb.should {
@@ -45,7 +46,7 @@ class FeedbackPrimitivesTest {
 
     @Test
     void 'read Spartan Alert title and description'() {
-        visit "${SpartanTestExtension.BASE_URL}alert"
+        visit "${BASE_URL}alert"
 
         Alert info = alert('#info-alert')
         info.should {
@@ -64,7 +65,7 @@ class FeedbackPrimitivesTest {
 
     @Test
     void 'read Spartan Badge text'() {
-        visit "${SpartanTestExtension.BASE_URL}badge"
+        visit "${BASE_URL}badge"
 
         Badge status = badge('#status-badge')
         status.should {
@@ -76,7 +77,7 @@ class FeedbackPrimitivesTest {
 
     @Test
     void 'assert Spartan Spinner visibility toggle'() {
-        visit "${SpartanTestExtension.BASE_URL}spinner"
+        visit "${BASE_URL}spinner"
 
         Spinner s = spinner('#loading-spinner')
         s.should { be visible }
@@ -87,7 +88,7 @@ class FeedbackPrimitivesTest {
 
     @Test
     void 'read Spartan Empty state title and description'() {
-        visit "${SpartanTestExtension.BASE_URL}empty"
+        visit "${BASE_URL}empty"
 
         Empty e = emptyState('#empty-projects')
         e.should {
