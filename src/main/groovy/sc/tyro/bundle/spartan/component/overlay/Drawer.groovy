@@ -16,6 +16,7 @@
 package sc.tyro.bundle.spartan.component.overlay
 
 import sc.tyro.core.By
+import sc.tyro.core.Tyro
 import sc.tyro.core.component.Component
 import sc.tyro.core.input.Key
 import sc.tyro.core.input.MouseModifiers
@@ -41,6 +42,9 @@ class Drawer extends Component implements TitleSupport, TextSupport {
     void close() {
         if (provider.check(id(), "Boolean(it.querySelector('[data-slot=\"drawer-close\"], [hlmDrawerClose]'))")) {
             Component closeBtn = provider.find(Component, By.expression('[id="' + id() + '"] :is([data-slot="drawer-close"], [hlmDrawerClose])'))
+            Tyro.waitUntil {
+                provider.check(closeBtn.id(), '(() => { if (!it) return false; const r = it.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top >= 0 && r.left >= 0 && r.right <= window.innerWidth && r.bottom <= window.innerHeight; })()')
+            }
             provider.click(closeBtn, [MouseModifiers.LEFT, MouseModifiers.SINGLE], [])
         } else {
             provider.press(Key.ESCAPE)
