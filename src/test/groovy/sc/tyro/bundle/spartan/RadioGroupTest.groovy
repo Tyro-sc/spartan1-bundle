@@ -22,13 +22,14 @@ import sc.tyro.bundle.spartan.component.form.RadioGroup
 import sc.tyro.core.component.Radio
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class RadioGroupTest {
     @BeforeEach
     void open() {
-        visit "${SpartanTestExtension.BASE_URL}radio-group"
+        visit "${BASE_URL}radio-group"
     }
 
     @Test

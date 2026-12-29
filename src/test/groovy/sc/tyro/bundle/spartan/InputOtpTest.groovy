@@ -22,13 +22,14 @@ import sc.tyro.bundle.html5.P
 import sc.tyro.bundle.spartan.component.form.InputOtp
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class InputOtpTest {
     @BeforeEach
     void open() {
-        visit "${SpartanTestExtension.BASE_URL}input-otp"
+        visit "${BASE_URL}input-otp"
     }
 
     @Test

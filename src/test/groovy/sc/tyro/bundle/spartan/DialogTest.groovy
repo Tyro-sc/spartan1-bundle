@@ -22,13 +22,14 @@ import sc.tyro.bundle.spartan.component.overlay.AlertDialog
 import sc.tyro.bundle.spartan.component.overlay.Dialog
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class DialogTest {
     @Test
     void 'open dialog, verify title and description, and close it'() {
-        visit "${SpartanTestExtension.BASE_URL}dialog"
+        visit "${BASE_URL}dialog"
 
         clickOn button('Edit Profile')
         Dialog d = dialog()
@@ -44,7 +45,7 @@ class DialogTest {
 
     @Test
     void 'close dialog without close button falls back to escape key'() {
-        visit "${SpartanTestExtension.BASE_URL}dialog"
+        visit "${BASE_URL}dialog"
 
         clickOn button('Open Frameless Dialog')
         Dialog d = dialog()
@@ -60,7 +61,7 @@ class DialogTest {
 
     @Test
     void 'open alert dialog, verify title and description, and confirm'() {
-        visit "${SpartanTestExtension.BASE_URL}alert-dialog"
+        visit "${BASE_URL}alert-dialog"
 
         clickOn button('Delete Account')
         AlertDialog alert = alertDialog()

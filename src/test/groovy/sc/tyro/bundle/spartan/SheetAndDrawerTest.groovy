@@ -21,13 +21,14 @@ import sc.tyro.bundle.spartan.component.overlay.Drawer
 import sc.tyro.bundle.spartan.component.overlay.Sheet
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class SheetAndDrawerTest {
     @Test
     void 'open sheet, verify title and description, and close it'() {
-        visit "${SpartanTestExtension.BASE_URL}sheet"
+        visit "${BASE_URL}sheet"
 
         clickOn button('Open Sheet')
         Sheet s = sheet()
@@ -43,7 +44,7 @@ class SheetAndDrawerTest {
 
     @Test
     void 'open drawer, verify title and description, and close it'() {
-        visit "${SpartanTestExtension.BASE_URL}drawer"
+        visit "${BASE_URL}drawer"
 
         clickOn button('Open Drawer')
         Drawer d = drawer()

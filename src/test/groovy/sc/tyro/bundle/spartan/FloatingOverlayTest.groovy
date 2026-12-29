@@ -23,13 +23,14 @@ import sc.tyro.bundle.spartan.component.overlay.Tooltip
 import sc.tyro.core.input.Key
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class FloatingOverlayTest {
     @Test
     void 'open popover on click and dismiss with escape'() {
-        visit "${SpartanTestExtension.BASE_URL}popover"
+        visit "${BASE_URL}popover"
 
         clickOn button('Open Popover')
         Popover p = popover()
@@ -44,7 +45,7 @@ class FloatingOverlayTest {
 
     @Test
     void 'open hover card on hover'() {
-        visit "${SpartanTestExtension.BASE_URL}hover-card"
+        visit "${BASE_URL}hover-card"
 
         hoveringMouseOn button('@spartan-ng')
         HoverCard hc = hoverCard()
@@ -56,7 +57,7 @@ class FloatingOverlayTest {
 
     @Test
     void 'open tooltip on hover'() {
-        visit "${SpartanTestExtension.BASE_URL}tooltip"
+        visit "${BASE_URL}tooltip"
 
         hoveringMouseOn button('Hover Me')
         Tooltip t = tooltip()

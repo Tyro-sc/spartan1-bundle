@@ -22,13 +22,14 @@ import sc.tyro.bundle.spartan.component.disclosure.AccordionItem
 import sc.tyro.bundle.spartan.component.disclosure.Collapsible
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class DisclosureTest {
     @Test
     void 'expand and collapse accordion items including disabled item'() {
-        visit "${SpartanTestExtension.BASE_URL}accordion"
+        visit "${BASE_URL}accordion"
 
         Accordion faq = accordion('#faq-accordion')
         faq.should { be visible }
@@ -49,7 +50,7 @@ class DisclosureTest {
 
     @Test
     void 'expand and collapse collapsible including disabled collapsible'() {
-        visit "${SpartanTestExtension.BASE_URL}collapsible"
+        visit "${BASE_URL}collapsible"
 
         Collapsible details = collapsible('#details-collapsible')
         details.should {

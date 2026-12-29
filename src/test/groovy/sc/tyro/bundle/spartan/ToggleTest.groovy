@@ -22,13 +22,14 @@ import sc.tyro.bundle.spartan.component.form.Toggle
 import sc.tyro.bundle.spartan.component.form.ToggleGroup
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class ToggleTest {
     @BeforeEach
     void open() {
-        visit "${SpartanTestExtension.BASE_URL}toggle"
+        visit "${BASE_URL}toggle"
     }
 
     @Test

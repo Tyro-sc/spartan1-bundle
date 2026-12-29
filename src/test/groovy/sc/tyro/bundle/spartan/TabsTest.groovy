@@ -21,13 +21,14 @@ import org.junit.jupiter.api.extension.ExtendWith
 import sc.tyro.bundle.spartan.component.disclosure.Tabs
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class TabsTest {
     @BeforeEach
     void open() {
-        visit "${SpartanTestExtension.BASE_URL}tabs"
+        visit "${BASE_URL}tabs"
     }
 
     @Test

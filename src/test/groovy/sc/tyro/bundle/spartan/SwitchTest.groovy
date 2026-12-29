@@ -20,13 +20,14 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import sc.tyro.core.component.Switch
 
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class SwitchTest {
     @BeforeEach
     void open() {
-        visit "${SpartanTestExtension.BASE_URL}switch"
+        visit "${BASE_URL}switch"
     }
 
     @Test

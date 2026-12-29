@@ -21,13 +21,14 @@ import sc.tyro.bundle.html5.P
 import sc.tyro.bundle.spartan.component.navigation.Command
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class CommandTest {
     @Test
     void 'filter command palette items, verify empty state, and select filtered item'() {
-        visit "${SpartanTestExtension.BASE_URL}command"
+        visit "${BASE_URL}command"
 
         Command cmd = command('#app-command')
         cmd.should {

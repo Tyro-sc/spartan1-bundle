@@ -24,13 +24,14 @@ import sc.tyro.bundle.spartan.component.overlay.ContextMenu
 import sc.tyro.bundle.spartan.component.overlay.DropdownMenu
 
 import static sc.tyro.bundle.spartan.SpartanDsl.*
+import static sc.tyro.bundle.spartan.SpartanTestExtension.BASE_URL
 import static sc.tyro.core.Tyro.*
 
 @ExtendWith(SpartanTestExtension)
 class MenuTest {
     @Test
     void 'open dropdown menu, verify disabled item, and select an item'() {
-        visit "${SpartanTestExtension.BASE_URL}dropdown-menu"
+        visit "${BASE_URL}dropdown-menu"
 
         clickOn button('Open Menu')
         DropdownMenu menu = dropdownMenu()
@@ -48,7 +49,7 @@ class MenuTest {
 
     @Test
     void 'open context menu via right click and select an item'() {
-        visit "${SpartanTestExtension.BASE_URL}context-menu"
+        visit "${BASE_URL}context-menu"
 
         rightClickOn $('#context-zone')
         ContextMenu menu = contextMenu()
@@ -65,7 +66,7 @@ class MenuTest {
 
     @Test
     void 'open menubar menu and select an item'() {
-        visit "${SpartanTestExtension.BASE_URL}menubar"
+        visit "${BASE_URL}menubar"
 
         Menubar bar = menubar('[data-testid="app-menubar"]')
         bar.should { be visible }
@@ -83,7 +84,7 @@ class MenuTest {
 
     @Test
     void 'interact with navigation menu trigger and links'() {
-        visit "${SpartanTestExtension.BASE_URL}navigation-menu"
+        visit "${BASE_URL}navigation-menu"
 
         NavigationMenu nav = navigationMenu('#main-nav')
         nav.should { be visible }
