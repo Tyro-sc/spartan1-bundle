@@ -16,7 +16,10 @@ import { HlmCommandImports } from '@spartan-ng/helm/command';
         <hlm-command-list>
           <hlm-command-group>
             <hlm-command-group-label>Suggestions</hlm-command-group-label>
-            <button hlmCommandItem value="Calendar" (selected)="lastCommand.set('Calendar')">Calendar</button>
+            <button hlmCommandItem value="Calendar" (selected)="lastCommand.set('Calendar')">
+              Calendar
+              <span hlmCommandShortcut>⌘P</span>
+            </button>
             <button hlmCommandItem value="Search Emoji" (selected)="lastCommand.set('Search Emoji')">Search Emoji</button>
             <button hlmCommandItem value="Calculator" (selected)="lastCommand.set('Calculator')">Calculator</button>
           </hlm-command-group>

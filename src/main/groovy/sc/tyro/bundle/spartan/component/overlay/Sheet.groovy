@@ -41,10 +41,11 @@ class Sheet extends Component implements TitleSupport, TextSupport {
 
     void close() {
         if (provider.check(id(), "Boolean(it.querySelector('[data-slot=\"sheet-close\"], [hlmSheetClose]'))")) {
-            Component closeBtn = provider.find(Component, By.expression('[id="' + id() + '"] :is([data-slot="sheet-close"], [hlmSheetClose])'))
             Tyro.waitUntil {
-                provider.check(closeBtn.id(), '(() => { if (!it) return false; const r = it.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top >= 0 && r.left >= 0 && r.right <= window.innerWidth && r.bottom <= window.innerHeight; })()')
+                provider.check(id(), "Boolean(it && (!it.getAnimations || it.getAnimations().every(a => a.playState !== 'running')))")
             }
+            Component closeBtn = provider.find(Component, By.expression('[id="' + id() + '"] :is([data-slot="sheet-close"], [hlmSheetClose])'))
+            provider.eval(closeBtn.id(), "it.scrollIntoView({ block: 'center', inline: 'center' })")
             provider.click(closeBtn, [MouseModifiers.LEFT, MouseModifiers.SINGLE], [])
         } else {
             provider.type([Key.ESCAPE])

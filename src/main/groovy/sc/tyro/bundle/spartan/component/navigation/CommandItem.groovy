@@ -28,7 +28,11 @@ import sc.tyro.web.CssIdentifier
 class CommandItem extends Item implements CustomSelectable {
     @Override
     Object value() {
-        provider.eval(id(), "it.textContent.replace(/\\s+/g, ' ').trim()") ?: ''
+        provider.eval(id(), """(() => {
+            const clone = it.cloneNode(true);
+            clone.querySelectorAll('[data-slot="command-shortcut"]').forEach(n => n.remove());
+            return clone.textContent.replace(/\\s+/g, ' ').trim();
+        })()""") ?: ''
     }
 
     @Override

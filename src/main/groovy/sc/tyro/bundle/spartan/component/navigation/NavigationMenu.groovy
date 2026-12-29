@@ -40,14 +40,36 @@ class NavigationMenu extends Component {
         }
         provider.click(trigger, [MouseModifiers.LEFT, MouseModifiers.SINGLE], [])
         Tyro.waitUntil {
-            provider.findAll(Component, By.expression('[data-slot="navigation-menu-content"]')).any { it.visible() }
+            provider.check(trigger.id(), """(() => {
+                if (!it) return false;
+                const open = it.getAttribute('aria-expanded') === 'true' || it.getAttribute('data-state') === 'open';
+                if (!open) return false;
+                const controlsId = it.getAttribute('aria-controls');
+                if (controlsId) {
+                    const panel = document.getElementById(controlsId);
+                    return Boolean(panel && (panel.offsetWidth || panel.offsetHeight || panel.getClientRects().length));
+                }
+                const panel = document.querySelector('[data-slot="navigation-menu-content"]');
+                return Boolean(panel && (panel.offsetWidth || panel.offsetHeight || panel.getClientRects().length));
+            })()""")
         }
     }
 
     Component link(String text) {
-        List<Component> candidates = provider.findAll(Component, By.expression(
-                '[id="' + id() + '"] [data-slot="navigation-menu-link"], [data-slot="navigation-menu-content"] [data-slot="navigation-menu-link"]'
-        ))
+        List<String> selectors = ['[id="' + id() + '"] [data-slot="navigation-menu-link"]']
+        List<Component> menuTriggers = triggers()
+        boolean hasControlledPanel = false
+        for (Component trigger : menuTriggers) {
+            String controlsId = provider.eval(trigger.id(), "it.getAttribute('aria-controls') || ''")
+            if (controlsId) {
+                hasControlledPanel = true
+                selectors << ('[id="' + controlsId.replace('\\', '\\\\').replace('"', '\\"') + '"] [data-slot="navigation-menu-link"]')
+            }
+        }
+        if (!hasControlledPanel) {
+            selectors << '[data-slot="navigation-menu-content"] [data-slot="navigation-menu-link"]'
+        }
+        List<Component> candidates = provider.findAll(Component, By.expression(selectors.join(', ')))
         Component found = candidates.find {
             provider.eval(it.id(), "it.textContent.replace(/\\s+/g, ' ').trim()") == text
         }

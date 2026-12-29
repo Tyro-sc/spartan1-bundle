@@ -19,7 +19,10 @@ import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
           <hlm-dropdown-menu-label>My Account</hlm-dropdown-menu-label>
           <hlm-dropdown-menu-separator />
           <hlm-dropdown-menu-group>
-            <button hlmDropdownMenuItem (click)="lastAction.set('Profile')">Profile</button>
+            <button hlmDropdownMenuItem (click)="lastAction.set('Profile')">
+              Profile
+              <span hlmDropdownMenuShortcut>⇧⌘P</span>
+            </button>
             <button hlmDropdownMenuItem (click)="lastAction.set('Settings')">Settings</button>
             <button hlmDropdownMenuItem disabled>Billing</button>
           </hlm-dropdown-menu-group>
