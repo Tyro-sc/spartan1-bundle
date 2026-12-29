@@ -46,5 +46,8 @@ export class App {
     { label: 'Avatar', path: '/avatar' },
     { label: 'Field', path: '/field' },
     { label: 'Sonner', path: '/sonner' },
+    { label: 'Breadcrumb', path: '/breadcrumb' },
+    { label: 'Pagination', path: '/pagination' },
+    { label: 'Sidebar', path: '/sidebar' },
   ];
 }

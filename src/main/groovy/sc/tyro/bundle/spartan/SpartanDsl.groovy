@@ -30,9 +30,12 @@ import sc.tyro.bundle.spartan.component.form.InputOtp
 import sc.tyro.bundle.spartan.component.form.RadioGroup
 import sc.tyro.bundle.spartan.component.form.Toggle
 import sc.tyro.bundle.spartan.component.form.ToggleGroup
+import sc.tyro.bundle.spartan.component.navigation.Breadcrumb
 import sc.tyro.bundle.spartan.component.navigation.Command
 import sc.tyro.bundle.spartan.component.navigation.Menubar
 import sc.tyro.bundle.spartan.component.navigation.NavigationMenu
+import sc.tyro.bundle.spartan.component.navigation.Pagination
+import sc.tyro.bundle.spartan.component.navigation.Sidebar
 import sc.tyro.bundle.spartan.component.overlay.AlertDialog
 import sc.tyro.bundle.spartan.component.overlay.ContextMenu
 import sc.tyro.bundle.spartan.component.overlay.Dialog
@@ -176,5 +179,17 @@ class SpartanDsl {
 
     static void dismiss(Toast toast) {
         toast.dismiss()
+    }
+
+    static Breadcrumb breadcrumb(String selector) {
+        Tyro.$(selector) as Breadcrumb
+    }
+
+    static Pagination pagination(String selector) {
+        Tyro.$(selector) as Pagination
+    }
+
+    static Sidebar sidebar(String selector) {
+        Tyro.$(selector) as Sidebar
     }
 }

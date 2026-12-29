@@ -4,6 +4,7 @@ import { AlertDialogPage } from './pages/alert-dialog-page';
 import { AlertPage } from './pages/alert-page';
 import { AvatarPage } from './pages/avatar-page';
 import { BadgePage } from './pages/badge-page';
+import { BreadcrumbPage } from './pages/breadcrumb-page';
 import { CardPage } from './pages/card-page';
 import { CheckboxPage } from './pages/checkbox-page';
 import { CollapsiblePage } from './pages/collapsible-page';
@@ -19,11 +20,13 @@ import { InputOtpPage } from './pages/input-otp-page';
 import { MenubarPage } from './pages/menubar-page';
 import { NativePage } from './pages/native-page';
 import { NavigationMenuPage } from './pages/navigation-menu-page';
+import { PaginationPage } from './pages/pagination-page';
 import { PopoverPage } from './pages/popover-page';
 import { ProgressPage } from './pages/progress-page';
 import { RadioGroupPage } from './pages/radio-group-page';
 import { SelectPage } from './pages/select-page';
 import { SheetPage } from './pages/sheet-page';
+import { SidebarPage } from './pages/sidebar-page';
 import { SliderPage } from './pages/slider-page';
 import { SonnerPage } from './pages/sonner-page';
 import { SpinnerPage } from './pages/spinner-page';
@@ -66,4 +69,7 @@ export const routes: Routes = [
   { path: 'avatar', component: AvatarPage },
   { path: 'field', component: FieldPage },
   { path: 'sonner', component: SonnerPage },
+  { path: 'breadcrumb', component: BreadcrumbPage },
+  { path: 'pagination', component: PaginationPage },
+  { path: 'sidebar', component: SidebarPage },
 ];

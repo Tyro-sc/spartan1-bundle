@@ -51,7 +51,11 @@
       "@spartan-ng/helm/avatar": ["./src/libs/ui/avatar/src/index.ts"],
       "@spartan-ng/helm/field": ["./src/libs/ui/field/src/index.ts"],
       "@spartan-ng/helm/separator": ["./src/libs/ui/separator/src/index.ts"],
-      "@spartan-ng/helm/sonner": ["./src/libs/ui/sonner/src/index.ts"]
+      "@spartan-ng/helm/sonner": ["./src/libs/ui/sonner/src/index.ts"],
+      "@spartan-ng/helm/breadcrumb": ["./src/libs/ui/breadcrumb/src/index.ts"],
+      "@spartan-ng/helm/pagination": ["./src/libs/ui/pagination/src/index.ts"],
+      "@spartan-ng/helm/sidebar": ["./src/libs/ui/sidebar/src/index.ts"],
+      "@spartan-ng/helm/skeleton": ["./src/libs/ui/skeleton/src/index.ts"]
     }
   },
   "angularCompilerOptions": {
