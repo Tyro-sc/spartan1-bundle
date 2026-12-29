@@ -45,8 +45,8 @@ class Field extends Component implements LabelSupport, TextSupport, ValiditySupp
     boolean valid() {
         !provider.check(id(), """(() => {
             if (!it) return false;
-            if (it.getAttribute('data-invalid') === 'true' || it.getAttribute('aria-invalid') === 'true') return true;
-            if (it.querySelector('[aria-invalid="true"], [data-invalid="true"]')) return true;
+            if (it.getAttribute('data-invalid') === 'true' || it.getAttribute('aria-invalid') === 'true' || it.getAttribute('data-matches-spartan-invalid') === 'true') return true;
+            if (it.querySelector('[aria-invalid="true"], [data-invalid="true"], [data-matches-spartan-invalid="true"]')) return true;
             const err = it.querySelector('[data-slot="field-error"]:not([hidden])');
             return Boolean(err && err.textContent.trim().length > 0);
         })()""")

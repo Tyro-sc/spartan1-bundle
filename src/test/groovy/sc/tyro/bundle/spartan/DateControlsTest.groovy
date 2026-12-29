@@ -47,13 +47,17 @@ class DateControlsTest {
         visit "${SpartanTestExtension.BASE_URL}date-picker"
 
         DatePicker dp = datePicker('#demo-date-picker')
-        dp.should { be visible }
+        dp.should {
+            be visible
+            have value('')
+        }
 
         Calendar cal = dp.open()
         cal.should { be visible }
         cal.selectDay(20)
 
         cal.should { be hidden }
+        dp.should { have value(contains('2026')) }
         ($('#date-picker-selected') as P).should { have text('Selected: 2026-6-20') }
     }
 }

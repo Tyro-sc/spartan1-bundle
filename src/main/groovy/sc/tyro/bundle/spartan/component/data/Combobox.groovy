@@ -47,6 +47,9 @@ class Combobox extends Component implements ItemSupport, Selectable, ValueSuppor
     @Override
     List<Item> items() {
         String controlsId = provider.eval(id(), "it.querySelector('input')?.getAttribute('aria-controls') || ''")
+        if (!controlsId && !provider.check(id(), "it.querySelector('input')?.getAttribute('aria-expanded') === 'true'")) {
+            return Collections.emptyList()
+        }
         String selector = controlsId
                 ? '[id="' + controlsId.replace('\\', '\\\\').replace('"', '\\"') + '"] [data-slot="combobox-item"]'
                 : '[data-slot="combobox-list"] [data-slot="combobox-item"]'

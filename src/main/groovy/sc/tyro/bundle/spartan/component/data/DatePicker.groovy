@@ -29,15 +29,30 @@ import sc.tyro.web.CssIdentifier
 class DatePicker extends Component implements ValueSupport {
     @Override
     Object value() {
-        provider.eval(id(), "it.querySelector('[data-slot=\"date-picker-trigger\"] button, button')?.textContent?.replace(/\\s+/g, ' ')?.trim() || ''") ?: ''
+        provider.eval(id(), """(() => {
+            const btn = it.querySelector('[data-slot="date-picker-trigger"] button, button');
+            if (!btn || btn.hasAttribute('data-placeholder')) return '';
+            return btn.textContent.replace(/\\s+/g, ' ').trim();
+        })()""") ?: ''
     }
 
     Calendar open() {
         Component trigger = provider.find(Component, By.expression('[id="' + id() + '"] :is([data-slot="date-picker-trigger"] button, button)'))
-        provider.click(trigger, [MouseModifiers.LEFT, MouseModifiers.SINGLE], [])
-        Tyro.waitUntil {
-            provider.findAll(Calendar, By.expression('[data-slot="popover-content"] [data-slot="calendar"]')).any { it.visible() }
+        if (!provider.check(trigger.id(), "it.getAttribute('aria-expanded') === 'true'")) {
+            provider.click(trigger, [MouseModifiers.LEFT, MouseModifiers.SINGLE], [])
         }
-        provider.find(Calendar, By.expression('[data-slot="popover-content"] [data-slot="calendar"]'))
+        String calendarSelector = resolveCalendarSelector(trigger)
+        Tyro.waitUntil {
+            provider.findAll(Calendar, By.expression(resolveCalendarSelector(trigger))).any { it.visible() }
+        }
+        calendarSelector = resolveCalendarSelector(trigger)
+        provider.findAll(Calendar, By.expression(calendarSelector)).find { it.visible() }
+    }
+
+    private String resolveCalendarSelector(Component trigger) {
+        String controlsId = provider.eval(trigger.id(), "it.getAttribute('aria-controls') || ''")
+        controlsId
+                ? '[id="' + controlsId.replace('\\', '\\\\').replace('"', '\\"') + '"] [data-slot="calendar"]'
+                : '[data-slot="popover-content"][data-state="open"] [data-slot="calendar"]'
     }
 }
