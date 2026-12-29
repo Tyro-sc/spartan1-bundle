@@ -52,7 +52,7 @@ class AccordionItem extends Component implements CollapseSupport, TitleSupport, 
     @Override
     boolean enabled() {
         !SpartanDom.isAriaOrDataDisabled(provider, id()) &&
-                !provider.check(id(), "Boolean(it.querySelector('[data-slot=\"accordion-trigger\"]:disabled, [data-slot=\"accordion-trigger\"][aria-disabled=\"true\"]'))")
+                !provider.check(id(), "Boolean(it.querySelector('[data-slot=\"accordion-trigger\"]:is(:disabled, [aria-disabled=\"true\"], [data-disabled=\"\"], [data-disabled=\"true\"])'))")
     }
 
     void toggle() {

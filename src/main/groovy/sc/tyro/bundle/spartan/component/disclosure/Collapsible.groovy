@@ -48,7 +48,7 @@ class Collapsible extends Component implements CollapseSupport, TextSupport {
     @Override
     boolean enabled() {
         !SpartanDom.isAriaOrDataDisabled(provider, id()) &&
-                !provider.check(id(), "Boolean(it.querySelector('[data-slot=\"collapsible-trigger\"]:disabled, button[aria-expanded]:disabled, button[aria-expanded][aria-disabled=\"true\"]'))")
+                !provider.check(id(), "Boolean(it.querySelector('${TRIGGER_SELECTOR}:is(:disabled, [aria-disabled=\"true\"], [data-disabled=\"\"], [data-disabled=\"true\"])'))")
     }
 
     void toggle() {

@@ -39,6 +39,7 @@ class MenuTest {
             have items('Profile', 'Settings', 'Billing')
             have disabledItem('Billing')
         }
+        assert findAll(DropdownMenu).size() == 1
 
         on menu select 'Settings'
         menu.should { be hidden }

@@ -43,6 +43,22 @@ class DialogTest {
     }
 
     @Test
+    void 'close dialog without close button falls back to escape key'() {
+        visit "${SpartanTestExtension.BASE_URL}dialog"
+
+        clickOn button('Open Frameless Dialog')
+        Dialog d = dialog()
+        d.should {
+            be visible
+            have title('Keyboard Dismiss')
+            have text('Press Escape to close this dialog.')
+        }
+
+        close d
+        d.should { be hidden }
+    }
+
+    @Test
     void 'open alert dialog, verify title and description, and confirm'() {
         visit "${SpartanTestExtension.BASE_URL}alert-dialog"
 

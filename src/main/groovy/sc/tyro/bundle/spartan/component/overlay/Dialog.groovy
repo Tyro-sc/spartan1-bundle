@@ -39,11 +39,11 @@ class Dialog extends Component implements TitleSupport, TextSupport {
     }
 
     void close() {
-        if (provider.check(id(), "Boolean(it.querySelector('[data-slot=\"dialog-close\"]'))")) {
-            Component closeBtn = provider.find(Component, By.expression('[id="' + id() + '"] [data-slot="dialog-close"]'))
+        if (provider.check(id(), "Boolean(it.querySelector('[data-slot=\"dialog-close\"], [hlmDialogClose]'))")) {
+            Component closeBtn = provider.find(Component, By.expression('[id="' + id() + '"] :is([data-slot="dialog-close"], [hlmDialogClose])'))
             provider.click(closeBtn, [MouseModifiers.LEFT, MouseModifiers.SINGLE], [])
         } else {
-            provider.press(Key.ESCAPE)
+            provider.type([Key.ESCAPE])
         }
     }
 }

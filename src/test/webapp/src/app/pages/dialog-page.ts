@@ -24,6 +24,16 @@ import { HlmDialogImports } from '@spartan-ng/helm/dialog';
           </hlm-dialog-footer>
         </hlm-dialog-content>
       </hlm-dialog>
+
+      <hlm-dialog>
+        <button hlmDialogTrigger hlmBtn variant="outline">Open Frameless Dialog</button>
+        <hlm-dialog-content *hlmDialogPortal="let ctx" [showCloseButton]="false">
+          <hlm-dialog-header>
+            <h3 hlmDialogTitle>Keyboard Dismiss</h3>
+            <p hlmDialogDescription>Press Escape to close this dialog.</p>
+          </hlm-dialog-header>
+        </hlm-dialog-content>
+      </hlm-dialog>
     </div>
   `,
 })

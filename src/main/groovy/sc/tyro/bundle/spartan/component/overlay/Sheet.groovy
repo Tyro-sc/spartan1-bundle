@@ -47,7 +47,7 @@ class Sheet extends Component implements TitleSupport, TextSupport {
             }
             provider.click(closeBtn, [MouseModifiers.LEFT, MouseModifiers.SINGLE], [])
         } else {
-            provider.press(Key.ESCAPE)
+            provider.type([Key.ESCAPE])
         }
     }
 }

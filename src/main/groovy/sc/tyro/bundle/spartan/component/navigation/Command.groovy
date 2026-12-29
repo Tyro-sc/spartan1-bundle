@@ -75,7 +75,8 @@ class Command extends Component implements ItemSupport, GroupSupport, Selectable
 
     @Override
     boolean empty() {
-        provider.check(id(), "Boolean(it.querySelector('[data-slot=\"command-empty\"]'))") || items().every { !it.visible() }
+        provider.check(id(), "(() => { const el = it.querySelector('[data-slot=\"command-empty\"]'); return Boolean(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length)); })()") ||
+                items().every { !it.visible() }
     }
 
     private InputTypeText searchInput() {

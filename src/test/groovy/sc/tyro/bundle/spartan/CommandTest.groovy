@@ -42,6 +42,12 @@ class CommandTest {
             be empty
         }
 
+        cmd.clearSearch()
+        cmd.should {
+            be filled
+            have visibleItems('Calendar', 'Search Emoji', 'Calculator', 'Profile', 'Billing')
+        }
+
         cmd.search('Calc')
         cmd.should {
             be filled
