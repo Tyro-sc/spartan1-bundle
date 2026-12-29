@@ -79,6 +79,43 @@ cmd.search('Calc')
 on cmd select 'Calculator'
 ```
 
+### Wave 3 — Advanced Inputs, Data Display & Feedback
+
+| Spartan Component | Tyro Class | Base / Capabilities |
+|---|---|---|
+| `hlm-progress` | `Progress` | `sc.tyro.core.component.ProgressBar` (`value`, `maximum`, `label`) |
+| `[hlmAlert]` | `Alert` | `TitleSupport`, `TextSupport` |
+| `[hlmBadge]` | `Badge` | `TextSupport` |
+| `hlm-spinner` | `Spinner` | `Component` |
+| `[hlmEmpty]` | `Empty` | `TitleSupport`, `TextSupport` |
+| `[hlmCard]` | `Card` | `TitleSupport`, `TextSupport` |
+| `hlm-avatar` | `Avatar` | `TextSupport`, `imageSource()` |
+| `[hlmField]` | `Field` | `LabelSupport`, `TextSupport`, `ValiditySupport` |
+| `hlm-toaster` / `[data-sonner-toast]` | `Toast` | `TitleSupport`, `TextSupport`, `dismiss()` |
+| `nav[hlmBreadcrumb]` | `Breadcrumb` | `trail()`, `current()` |
+| `nav[hlmPagination]` | `Pagination` | `ValueSupport`, `currentPage()`, `page(int)`, `next()`, `previous()` |
+| `[hlmSidebarWrapper]` / `hlm-sidebar` | `Sidebar` | `CollapseSupport`, `toggle()`, `expand()`, `collapse()` |
+| `hlm-carousel` | `Carousel` | `slides()`, `canNext()`, `canPrevious()`, `next()`, `previous()` |
+| `hlm-autocomplete` / `hlm-autocomplete-item` | `Autocomplete`, `AutocompleteItem` | `ItemSupport`, `Selectable`, `ValueSupport`, `search(String)` |
+| `hlm-combobox` / `hlm-combobox-item` | `Combobox`, `ComboboxItem` | `ItemSupport`, `Selectable`, `ValueSupport`, `search(String)` |
+| `hlm-calendar` | `Calendar` | `monthLabel()`, `selectedDay()`, `selectDay(int)`, `nextMonth()`, `previousMonth()` |
+| `hlm-date-picker` | `DatePicker` | `ValueSupport`, `open()` |
+
+```groovy
+progressBar('Upload progress').should {
+    have value(40)
+    have maximum(100)
+}
+
+clickOn button('Show Toast')
+def t = toast()
+t.should { have title('Event has been created') }
+dismiss t
+
+def cal = datePicker('#demo-date-picker').open()
+cal.selectDay(20)
+```
+
 ## Development & Testing
 
 The repository includes an Angular + Spartan UI 1.x showcase application under `src/test/webapp/` built automatically during Maven's `generate-test-resources` phase and served via Javalin for Chrome/Firefox integration tests.

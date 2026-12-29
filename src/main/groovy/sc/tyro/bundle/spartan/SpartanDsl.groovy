@@ -15,16 +15,32 @@
  */
 package sc.tyro.bundle.spartan
 
+import sc.tyro.bundle.spartan.component.data.Autocomplete
+import sc.tyro.bundle.spartan.component.data.Calendar
+import sc.tyro.bundle.spartan.component.data.Carousel
+import sc.tyro.bundle.spartan.component.data.Combobox
+import sc.tyro.bundle.spartan.component.data.DatePicker
 import sc.tyro.bundle.spartan.component.disclosure.Accordion
 import sc.tyro.bundle.spartan.component.disclosure.Collapsible
 import sc.tyro.bundle.spartan.component.disclosure.Tabs
+import sc.tyro.bundle.spartan.component.feedback.Alert
+import sc.tyro.bundle.spartan.component.feedback.Avatar
+import sc.tyro.bundle.spartan.component.feedback.Badge
+import sc.tyro.bundle.spartan.component.feedback.Card
+import sc.tyro.bundle.spartan.component.feedback.Empty
+import sc.tyro.bundle.spartan.component.feedback.Field
+import sc.tyro.bundle.spartan.component.feedback.Spinner
+import sc.tyro.bundle.spartan.component.feedback.Toast
 import sc.tyro.bundle.spartan.component.form.InputOtp
 import sc.tyro.bundle.spartan.component.form.RadioGroup
 import sc.tyro.bundle.spartan.component.form.Toggle
 import sc.tyro.bundle.spartan.component.form.ToggleGroup
+import sc.tyro.bundle.spartan.component.navigation.Breadcrumb
 import sc.tyro.bundle.spartan.component.navigation.Command
 import sc.tyro.bundle.spartan.component.navigation.Menubar
 import sc.tyro.bundle.spartan.component.navigation.NavigationMenu
+import sc.tyro.bundle.spartan.component.navigation.Pagination
+import sc.tyro.bundle.spartan.component.navigation.Sidebar
 import sc.tyro.bundle.spartan.component.overlay.AlertDialog
 import sc.tyro.bundle.spartan.component.overlay.ContextMenu
 import sc.tyro.bundle.spartan.component.overlay.Dialog
@@ -128,5 +144,77 @@ class SpartanDsl {
 
     static Command command(String selector) {
         Tyro.$(selector) as Command
+    }
+
+    static Alert alert(String selector) {
+        Tyro.$(selector) as Alert
+    }
+
+    static Badge badge(String selector) {
+        Tyro.$(selector) as Badge
+    }
+
+    static Spinner spinner(String selector) {
+        Tyro.$(selector) as Spinner
+    }
+
+    static Empty emptyState(String selector) {
+        Tyro.$(selector) as Empty
+    }
+
+    static Card card(String selector) {
+        Tyro.$(selector) as Card
+    }
+
+    static Avatar avatar(String selector) {
+        Tyro.$(selector) as Avatar
+    }
+
+    static Field formField(String selector) {
+        Tyro.$(selector) as Field
+    }
+
+    static Toast toast() {
+        Tyro.$('[data-sonner-toast]') as Toast
+    }
+
+    static List<Toast> toasts() {
+        Tyro.findAll(Toast)
+    }
+
+    static void dismiss(Toast toast) {
+        toast.dismiss()
+    }
+
+    static Breadcrumb breadcrumb(String selector) {
+        Tyro.$(selector) as Breadcrumb
+    }
+
+    static Pagination pagination(String selector) {
+        Tyro.$(selector) as Pagination
+    }
+
+    static Sidebar sidebar(String selector) {
+        Tyro.$(selector) as Sidebar
+    }
+
+    static Carousel carousel(String selector) {
+        Tyro.$(selector) as Carousel
+    }
+
+    static Autocomplete autocomplete(String selector) {
+        Tyro.$(selector) as Autocomplete
+    }
+
+    static Combobox combobox(String selector) {
+        Tyro.$(selector) as Combobox
+    }
+
+    static Calendar calendar(String selector) {
+        Tyro.$(selector) as Calendar
+    }
+
+    static DatePicker datePicker(String selector) {
+        Tyro.$(selector) as DatePicker
     }
 }
