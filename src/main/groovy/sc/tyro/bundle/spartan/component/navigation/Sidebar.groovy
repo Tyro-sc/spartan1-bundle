@@ -37,7 +37,10 @@ class Sidebar extends Component implements CollapseSupport {
         provider.check(id(), """(() => {
             if (!it) return false;
             const target = it.getAttribute('data-state') ? it : it.querySelector('hlm-sidebar, [data-slot="sidebar"]');
-            return target ? target.getAttribute('data-state') === 'expanded' : false;
+            const state = target?.getAttribute('data-state');
+            if (state) return state === 'expanded';
+            const mobileSheet = document.querySelector('[data-slot="sidebar"][data-mobile="true"]');
+            return Boolean(mobileSheet && mobileSheet.getAttribute('data-state') === 'open');
         })()""")
     }
 

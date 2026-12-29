@@ -27,9 +27,14 @@ import sc.tyro.web.CssIdentifier
  */
 @CssIdentifier('hlm-date-picker, [data-slot="date-picker"]')
 class DatePicker extends Component implements ValueSupport {
+    private static final String TRIGGER_SELECTOR =
+            ':is([data-slot="date-picker-trigger"] button, hlm-date-picker-input [data-slot="input-group-addon"] button:last-of-type)'
+
     @Override
     Object value() {
         provider.eval(id(), """(() => {
+            const input = it.querySelector('hlm-date-picker-input input, input');
+            if (input) return (input.value || '').trim();
             const btn = it.querySelector('[data-slot="date-picker-trigger"] button, button');
             if (!btn || btn.hasAttribute('data-placeholder')) return '';
             return btn.textContent.replace(/\\s+/g, ' ').trim();
@@ -37,16 +42,17 @@ class DatePicker extends Component implements ValueSupport {
     }
 
     Calendar open() {
-        Component trigger = provider.find(Component, By.expression('[id="' + id() + '"] :is([data-slot="date-picker-trigger"] button, button)'))
+        List<Component> triggers = provider.findAll(Component, By.expression('[id="' + id() + '"] ' + TRIGGER_SELECTOR))
+        Component trigger = triggers.empty
+                ? provider.find(Component, By.expression('[id="' + id() + '"] button'))
+                : triggers.first()
         if (!provider.check(trigger.id(), "it.getAttribute('aria-expanded') === 'true'")) {
             provider.click(trigger, [MouseModifiers.LEFT, MouseModifiers.SINGLE], [])
         }
-        String calendarSelector = resolveCalendarSelector(trigger)
         Tyro.waitUntil {
             provider.findAll(Calendar, By.expression(resolveCalendarSelector(trigger))).any { it.visible() }
         }
-        calendarSelector = resolveCalendarSelector(trigger)
-        provider.findAll(Calendar, By.expression(calendarSelector)).find { it.visible() }
+        provider.findAll(Calendar, By.expression(resolveCalendarSelector(trigger))).find { it.visible() }
     }
 
     private String resolveCalendarSelector(Component trigger) {

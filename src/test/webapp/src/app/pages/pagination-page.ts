@@ -18,7 +18,7 @@ import { HlmPaginationImports } from '@spartan-ng/helm/pagination';
           </li>
           @for (p of pages; track p) {
             <li hlmPaginationItem>
-              <a hlmPaginationLink [isActive]="currentPage() === p" (click)="currentPage.set(p)">{{ p }}</a>
+              <button type="button" hlmPaginationLink [isActive]="currentPage() === p" (click)="currentPage.set(p)">{{ p }}</button>
             </li>
           }
           <li hlmPaginationItem>
