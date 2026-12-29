@@ -19,8 +19,11 @@ import sc.tyro.bundle.spartan.component.disclosure.Accordion
 import sc.tyro.bundle.spartan.component.disclosure.Collapsible
 import sc.tyro.bundle.spartan.component.disclosure.Tabs
 import sc.tyro.bundle.spartan.component.feedback.Alert
+import sc.tyro.bundle.spartan.component.feedback.Avatar
 import sc.tyro.bundle.spartan.component.feedback.Badge
+import sc.tyro.bundle.spartan.component.feedback.Card
 import sc.tyro.bundle.spartan.component.feedback.Empty
+import sc.tyro.bundle.spartan.component.feedback.Field
 import sc.tyro.bundle.spartan.component.feedback.Spinner
 import sc.tyro.bundle.spartan.component.form.InputOtp
 import sc.tyro.bundle.spartan.component.form.RadioGroup
@@ -148,5 +151,17 @@ class SpartanDsl {
 
     static Empty emptyState(String selector) {
         Tyro.$(selector) as Empty
+    }
+
+    static Card card(String selector) {
+        Tyro.$(selector) as Card
+    }
+
+    static Avatar avatar(String selector) {
+        Tyro.$(selector) as Avatar
+    }
+
+    static Field formField(String selector) {
+        Tyro.$(selector) as Field
     }
 }

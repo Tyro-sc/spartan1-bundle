@@ -42,5 +42,8 @@ export class App {
     { label: 'Badge', path: '/badge' },
     { label: 'Spinner', path: '/spinner' },
     { label: 'Empty', path: '/empty' },
+    { label: 'Card', path: '/card' },
+    { label: 'Avatar', path: '/avatar' },
+    { label: 'Field', path: '/field' },
   ];
 }

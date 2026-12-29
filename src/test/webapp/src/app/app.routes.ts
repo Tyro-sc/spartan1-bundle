@@ -2,7 +2,9 @@ import { Routes } from '@angular/router';
 import { AccordionPage } from './pages/accordion-page';
 import { AlertDialogPage } from './pages/alert-dialog-page';
 import { AlertPage } from './pages/alert-page';
+import { AvatarPage } from './pages/avatar-page';
 import { BadgePage } from './pages/badge-page';
+import { CardPage } from './pages/card-page';
 import { CheckboxPage } from './pages/checkbox-page';
 import { CollapsiblePage } from './pages/collapsible-page';
 import { CommandPage } from './pages/command-page';
@@ -11,6 +13,7 @@ import { DialogPage } from './pages/dialog-page';
 import { DrawerPage } from './pages/drawer-page';
 import { DropdownMenuPage } from './pages/dropdown-menu-page';
 import { EmptyPage } from './pages/empty-page';
+import { FieldPage } from './pages/field-page';
 import { HoverCardPage } from './pages/hover-card-page';
 import { InputOtpPage } from './pages/input-otp-page';
 import { MenubarPage } from './pages/menubar-page';
@@ -58,4 +61,7 @@ export const routes: Routes = [
   { path: 'badge', component: BadgePage },
   { path: 'spinner', component: SpinnerPage },
   { path: 'empty', component: EmptyPage },
+  { path: 'card', component: CardPage },
+  { path: 'avatar', component: AvatarPage },
+  { path: 'field', component: FieldPage },
 ];
