@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { AccordionPage } from './pages/accordion-page';
 import { AlertDialogPage } from './pages/alert-dialog-page';
+import { AlertPage } from './pages/alert-page';
+import { BadgePage } from './pages/badge-page';
 import { CheckboxPage } from './pages/checkbox-page';
 import { CollapsiblePage } from './pages/collapsible-page';
 import { CommandPage } from './pages/command-page';
@@ -8,16 +10,19 @@ import { ContextMenuPage } from './pages/context-menu-page';
 import { DialogPage } from './pages/dialog-page';
 import { DrawerPage } from './pages/drawer-page';
 import { DropdownMenuPage } from './pages/dropdown-menu-page';
+import { EmptyPage } from './pages/empty-page';
 import { HoverCardPage } from './pages/hover-card-page';
 import { InputOtpPage } from './pages/input-otp-page';
 import { MenubarPage } from './pages/menubar-page';
 import { NativePage } from './pages/native-page';
 import { NavigationMenuPage } from './pages/navigation-menu-page';
 import { PopoverPage } from './pages/popover-page';
+import { ProgressPage } from './pages/progress-page';
 import { RadioGroupPage } from './pages/radio-group-page';
 import { SelectPage } from './pages/select-page';
 import { SheetPage } from './pages/sheet-page';
 import { SliderPage } from './pages/slider-page';
+import { SpinnerPage } from './pages/spinner-page';
 import { SwitchPage } from './pages/switch-page';
 import { TabsPage } from './pages/tabs-page';
 import { TogglePage } from './pages/toggle-page';
@@ -48,4 +53,9 @@ export const routes: Routes = [
   { path: 'menubar', component: MenubarPage },
   { path: 'navigation-menu', component: NavigationMenuPage },
   { path: 'command', component: CommandPage },
+  { path: 'progress', component: ProgressPage },
+  { path: 'alert', component: AlertPage },
+  { path: 'badge', component: BadgePage },
+  { path: 'spinner', component: SpinnerPage },
+  { path: 'empty', component: EmptyPage },
 ];

@@ -37,5 +37,10 @@ export class App {
     { label: 'Menubar', path: '/menubar' },
     { label: 'Navigation Menu', path: '/navigation-menu' },
     { label: 'Command', path: '/command' },
+    { label: 'Progress', path: '/progress' },
+    { label: 'Alert', path: '/alert' },
+    { label: 'Badge', path: '/badge' },
+    { label: 'Spinner', path: '/spinner' },
+    { label: 'Empty', path: '/empty' },
   ];
 }

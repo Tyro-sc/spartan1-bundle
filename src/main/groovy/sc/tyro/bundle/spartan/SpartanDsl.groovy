@@ -18,6 +18,10 @@ package sc.tyro.bundle.spartan
 import sc.tyro.bundle.spartan.component.disclosure.Accordion
 import sc.tyro.bundle.spartan.component.disclosure.Collapsible
 import sc.tyro.bundle.spartan.component.disclosure.Tabs
+import sc.tyro.bundle.spartan.component.feedback.Alert
+import sc.tyro.bundle.spartan.component.feedback.Badge
+import sc.tyro.bundle.spartan.component.feedback.Empty
+import sc.tyro.bundle.spartan.component.feedback.Spinner
 import sc.tyro.bundle.spartan.component.form.InputOtp
 import sc.tyro.bundle.spartan.component.form.RadioGroup
 import sc.tyro.bundle.spartan.component.form.Toggle
@@ -128,5 +132,21 @@ class SpartanDsl {
 
     static Command command(String selector) {
         Tyro.$(selector) as Command
+    }
+
+    static Alert alert(String selector) {
+        Tyro.$(selector) as Alert
+    }
+
+    static Badge badge(String selector) {
+        Tyro.$(selector) as Badge
+    }
+
+    static Spinner spinner(String selector) {
+        Tyro.$(selector) as Spinner
+    }
+
+    static Empty emptyState(String selector) {
+        Tyro.$(selector) as Empty
     }
 }
