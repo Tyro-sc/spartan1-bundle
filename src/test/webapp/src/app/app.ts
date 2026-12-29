@@ -50,5 +50,7 @@ export class App {
     { label: 'Pagination', path: '/pagination' },
     { label: 'Sidebar', path: '/sidebar' },
     { label: 'Carousel', path: '/carousel' },
+    { label: 'Autocomplete', path: '/autocomplete' },
+    { label: 'Combobox', path: '/combobox' },
   ];
 }

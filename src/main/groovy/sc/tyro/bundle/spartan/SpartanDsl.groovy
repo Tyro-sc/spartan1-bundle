@@ -15,7 +15,9 @@
  */
 package sc.tyro.bundle.spartan
 
+import sc.tyro.bundle.spartan.component.data.Autocomplete
 import sc.tyro.bundle.spartan.component.data.Carousel
+import sc.tyro.bundle.spartan.component.data.Combobox
 import sc.tyro.bundle.spartan.component.disclosure.Accordion
 import sc.tyro.bundle.spartan.component.disclosure.Collapsible
 import sc.tyro.bundle.spartan.component.disclosure.Tabs
@@ -196,5 +198,13 @@ class SpartanDsl {
 
     static Carousel carousel(String selector) {
         Tyro.$(selector) as Carousel
+    }
+
+    static Autocomplete autocomplete(String selector) {
+        Tyro.$(selector) as Autocomplete
+    }
+
+    static Combobox combobox(String selector) {
+        Tyro.$(selector) as Combobox
     }
 }

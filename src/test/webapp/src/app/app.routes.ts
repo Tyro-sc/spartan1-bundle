@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { AccordionPage } from './pages/accordion-page';
 import { AlertDialogPage } from './pages/alert-dialog-page';
 import { AlertPage } from './pages/alert-page';
+import { AutocompletePage } from './pages/autocomplete-page';
 import { AvatarPage } from './pages/avatar-page';
 import { BadgePage } from './pages/badge-page';
 import { BreadcrumbPage } from './pages/breadcrumb-page';
@@ -9,6 +10,7 @@ import { CardPage } from './pages/card-page';
 import { CarouselPage } from './pages/carousel-page';
 import { CheckboxPage } from './pages/checkbox-page';
 import { CollapsiblePage } from './pages/collapsible-page';
+import { ComboboxPage } from './pages/combobox-page';
 import { CommandPage } from './pages/command-page';
 import { ContextMenuPage } from './pages/context-menu-page';
 import { DialogPage } from './pages/dialog-page';
@@ -74,4 +76,6 @@ export const routes: Routes = [
   { path: 'pagination', component: PaginationPage },
   { path: 'sidebar', component: SidebarPage },
   { path: 'carousel', component: CarouselPage },
+  { path: 'autocomplete', component: AutocompletePage },
+  { path: 'combobox', component: ComboboxPage },
 ];
