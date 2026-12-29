@@ -55,7 +55,8 @@
       "@spartan-ng/helm/breadcrumb": ["./src/libs/ui/breadcrumb/src/index.ts"],
       "@spartan-ng/helm/pagination": ["./src/libs/ui/pagination/src/index.ts"],
       "@spartan-ng/helm/sidebar": ["./src/libs/ui/sidebar/src/index.ts"],
-      "@spartan-ng/helm/skeleton": ["./src/libs/ui/skeleton/src/index.ts"]
+      "@spartan-ng/helm/skeleton": ["./src/libs/ui/skeleton/src/index.ts"],
+      "@spartan-ng/helm/carousel": ["./src/libs/ui/carousel/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

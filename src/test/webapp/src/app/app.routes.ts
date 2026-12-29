@@ -6,6 +6,7 @@ import { AvatarPage } from './pages/avatar-page';
 import { BadgePage } from './pages/badge-page';
 import { BreadcrumbPage } from './pages/breadcrumb-page';
 import { CardPage } from './pages/card-page';
+import { CarouselPage } from './pages/carousel-page';
 import { CheckboxPage } from './pages/checkbox-page';
 import { CollapsiblePage } from './pages/collapsible-page';
 import { CommandPage } from './pages/command-page';
@@ -72,4 +73,5 @@ export const routes: Routes = [
   { path: 'breadcrumb', component: BreadcrumbPage },
   { path: 'pagination', component: PaginationPage },
   { path: 'sidebar', component: SidebarPage },
+  { path: 'carousel', component: CarouselPage },
 ];

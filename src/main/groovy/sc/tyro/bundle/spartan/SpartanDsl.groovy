@@ -15,6 +15,7 @@
  */
 package sc.tyro.bundle.spartan
 
+import sc.tyro.bundle.spartan.component.data.Carousel
 import sc.tyro.bundle.spartan.component.disclosure.Accordion
 import sc.tyro.bundle.spartan.component.disclosure.Collapsible
 import sc.tyro.bundle.spartan.component.disclosure.Tabs
@@ -191,5 +192,9 @@ class SpartanDsl {
 
     static Sidebar sidebar(String selector) {
         Tyro.$(selector) as Sidebar
+    }
+
+    static Carousel carousel(String selector) {
+        Tyro.$(selector) as Carousel
     }
 }

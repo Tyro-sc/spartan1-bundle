@@ -49,5 +49,6 @@ export class App {
     { label: 'Breadcrumb', path: '/breadcrumb' },
     { label: 'Pagination', path: '/pagination' },
     { label: 'Sidebar', path: '/sidebar' },
+    { label: 'Carousel', path: '/carousel' },
   ];
 }
